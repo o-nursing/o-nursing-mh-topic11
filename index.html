@@ -1,2 +1,360 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><title>Loading</title></head><body>Loading</body></html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>O.Nursing — بنك أسئلة الموضوع الحادي عشر: الاكتئاب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --burg:#7C2D3E; --burg-d:#5C1F2D; --gold:#C9A227; --gold-l:#F5ECD7;
+  --cream:#FBF7F0; --warm:#F9EFEA; --ink:#2b2b2b; --mut:#8a7a72;
+  --green:#2e7d4f; --green-bg:#e6f4ec; --red:#b3261e; --red-bg:#fdecea;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{font-family:'Tajawal',sans-serif; background:var(--cream); color:var(--ink); min-height:100vh;}
+.wrap{max-width:760px; margin:0 auto; padding:0 18px 40px; width:100%;}
+/* header */
+header{padding:20px 0 8px; text-align:center;}
+.brand{font-family:'Great Vibes',cursive; font-size:34px; color:var(--burg); line-height:1;}
+.brand .dot{color:#FF8A5F;}
+.brand .star{color:var(--gold); font-size:20px; vertical-align:middle;}
+.sub{font-size:13px; color:var(--mut); margin-top:4px;}
+.rule{height:2px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:12px auto 0; max-width:420px;}
+/* cards */
+.card{background:#fff; border:1px solid #ead9c9; border-radius:16px; padding:20px; margin-top:16px; box-shadow:0 2px 10px rgba(124,45,62,.06);}
+h1{font-size:21px; color:var(--burg); line-height:1.5;}
+h1 .en{font-size:15px; color:var(--mut); display:block; font-weight:500;}
+.meta{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;}
+.pill{background:var(--gold-l); color:var(--burg-d); border:1px solid var(--gold); border-radius:20px; padding:4px 12px; font-size:13px; font-weight:700;}
+.pill.soft{background:var(--warm); border-color:#e5c9c0;}
+/* level filter */
+.levels{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;}
+.lvl{border:1.5px solid var(--gold); background:#fff; color:var(--burg); border-radius:20px; padding:7px 16px; font-size:14px; font-weight:700; cursor:pointer; font-family:inherit;}
+.lvl.on{background:var(--burg); color:#fff; border-color:var(--burg);}
+.btn{display:block; width:100%; background:var(--burg); color:#fff; border:none; border-radius:12px; padding:14px; font-size:17px; font-weight:800; cursor:pointer; font-family:inherit; margin-top:16px;}
+.btn:hover{background:var(--burg-d);}
+.btn.ghost{background:#fff; color:var(--burg); border:1.5px solid var(--burg); margin-top:10px;}
+.btn:disabled{opacity:.5; cursor:default;}
+.small{font-size:13px; color:var(--mut); text-align:center; margin-top:10px; line-height:1.7;}
+/* quiz */
+.prog{height:8px; background:#eee; border-radius:8px; overflow:hidden; margin-top:16px;}
+.prog i{display:block; height:100%; background:linear-gradient(90deg,var(--gold),var(--burg)); width:0%; transition:width .3s;}
+.qtop{display:flex; justify-content:space-between; align-items:center; margin-top:14px; font-size:13px; color:var(--mut); font-weight:700;}
+.badge{font-size:12px; font-weight:800; border-radius:12px; padding:3px 10px;}
+.badge.easy{background:#e6f4ec; color:var(--green);}
+.badge.med{background:#fdf3d7; color:#8a6d00;}
+.badge.hard{background:#fdecea; color:var(--red);}
+.q{font-size:18px; font-weight:700; line-height:1.8; margin-top:12px; direction:ltr; text-align:left;}
+.q .ar-note{font-size:14px; color:var(--mut); font-weight:500; direction:rtl; text-align:right; display:block; margin-top:4px;}
+.opts{margin-top:14px; display:flex; flex-direction:column; gap:10px;}
+.opt{border:1.5px solid #e5d5c8; background:#fff; border-radius:12px; padding:12px 14px; font-size:16px; cursor:pointer; text-align:left; direction:ltr; font-family:inherit; line-height:1.5;}
+.opt:hover{border-color:var(--gold);}
+.opt.correct{border-color:var(--green); background:var(--green-bg);}
+.opt.wrong{border-color:var(--red); background:var(--red-bg);}
+.opt:disabled{cursor:default;}
+.tf{display:flex; gap:10px; margin-top:14px;}
+.tf .opt{flex:1; text-align:center; font-weight:800; font-size:17px;}
+.hintbtn{background:var(--gold-l); color:var(--burg-d); border:1px solid var(--gold); border-radius:10px; padding:8px 14px; font-size:14px; font-weight:700; cursor:pointer; font-family:inherit; margin-top:14px;}
+.hint{display:none; background:#fffbe6; border:1px dashed var(--gold); border-radius:10px; padding:10px 14px; margin-top:10px; font-size:14px; line-height:1.8;}
+.hint.show{display:block;}
+.explain{display:none; border-radius:10px; padding:12px 14px; margin-top:12px; font-size:14.5px; line-height:1.9;}
+.explain.show{display:block;}
+.explain.ok{background:var(--green-bg); border:1px solid var(--green);}
+.explain.no{background:var(--red-bg); border:1px solid var(--red);}
+.explain b{color:var(--burg);}
+.model{display:none; background:var(--warm); border:1px solid #e5c9c0; border-radius:10px; padding:12px 14px; margin-top:12px; font-size:14.5px; line-height:1.9; white-space:pre-line;}
+.model.show{display:block;}
+textarea{width:100%; min-height:90px; border:1.5px solid #e5d5c8; border-radius:12px; padding:12px; font-family:inherit; font-size:15px; margin-top:14px; direction:ltr;}
+/* results */
+.score-ring{width:150px; height:150px; margin:10px auto; position:relative;}
+.score-ring svg{transform:rotate(-90deg);}
+.score-ring .pct{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:34px; font-weight:800; color:var(--burg);}
+.res-line{text-align:center; font-size:16px; line-height:2;}
+.res-line b{color:var(--burg);}
+table.res{width:100%; border-collapse:collapse; margin-top:12px; font-size:14px;}
+table.res td, table.res th{border:1px solid #ead9c9; padding:8px; text-align:center;}
+table.res th{background:var(--burg); color:#fff;}
+.hidden{display:none !important;}
+footer{text-align:center; font-size:12px; color:var(--mut); margin-top:26px; line-height:1.8;}
+/* O.Nursing — QR-only: no copying, no printing */
+body{ -webkit-user-select:none; -moz-user-select:none; -ms-user-select:none; user-select:none; }
+textarea{ -webkit-user-select:text; -moz-user-select:text; -ms-user-select:text; user-select:text; }
+#print-note{ display:none; }
+@media print{ body *{ display:none !important; } #print-note{ display:block !important; text-align:center; font-size:16px; font-weight:700; color:#7c2d3e; margin-top:40%; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><span class="star">✦</span> O<span class="dot">.</span>Nursing <span class="star">✦</span></div>
+    <div class="sub">بنك أسئلة — الترم الثاني • تمريض الصحة النفسية</div>
+    <div class="rule"></div>
+  </header>
+
+  <!-- HOME -->
+  <div id="home" class="card">
+    <h1>الموضوع الحادي عشر: الاكتئاب<span class="en">Topic 11 — Depression</span></h1>
+    <div class="meta">
+      <span class="pill">40 سؤال</span>
+      <span class="pill soft">اختيار من متعدد + صح وخطأ + مقالي</span>
+      <span class="pill soft">متدرجة: سهل ← متوسط ← صعب</span>
+    </div>
+    <p style="margin-top:12px; font-size:14.5px; line-height:1.9;">أسئلة إضافية شاملة كل أفكار الموضوع: التعريف، التشخيص حسب الشدة، الأعراض الأساسية والمصاحبة، عوامل الشدة والخطر، آلية الأمينات الأحادية، والعلاج والتحويل للطب النفسي — مع <b>تلميح</b> لكل سؤال وشرح بعد الإجابة.</p>
+    <div class="levels" id="levels">
+      <button class="lvl on" data-lvl="all">الكل (40)</button>
+      <button class="lvl" data-lvl="easy">سهل (15)</button>
+      <button class="lvl" data-lvl="med">متوسط (15)</button>
+      <button class="lvl" data-lvl="hard">صعب (10)</button>
+    </div>
+    <button class="btn" id="btn-start">ابدأ الأسئلة ←</button>
+    <button class="btn ghost hidden" id="btn-resume">كمّل من حيث توقفت</button>
+    <div class="small" id="home-stats"></div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz" class="card hidden">
+    <div class="prog"><i id="prog-fill"></i></div>
+    <div class="qtop"><span id="q-count"></span><span id="q-badge"></span><span id="q-score"></span></div>
+    <div class="q" id="q-stem"></div>
+    <div id="q-body"></div>
+    <button class="hintbtn" id="btn-hint">💡 تلميح</button>
+    <div class="hint" id="q-hint"></div>
+    <div class="explain" id="q-explain"></div>
+    <div class="model" id="q-model"></div>
+    <button class="btn hidden" id="btn-next">السؤال التالي ←</button>
+    <button class="btn hidden" id="btn-finish">عرض النتيجة</button>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="results" class="card hidden" style="text-align:center;">
+    <h1>النتيجة</h1>
+    <div class="score-ring">
+      <svg width="150" height="150" viewBox="0 0 150 150">
+        <circle cx="75" cy="75" r="65" fill="none" stroke="#eee" stroke-width="10"/>
+        <circle id="ring-fg" cx="75" cy="75" r="65" fill="none" stroke="#7C2D3E" stroke-width="10" stroke-linecap="round" stroke-dasharray="408" stroke-dashoffset="408"/>
+      </svg>
+      <div class="pct" id="res-pct">0%</div>
+    </div>
+    <div class="res-line" id="res-line"></div>
+    <table class="res" id="res-table"></table>
+    <button class="btn" id="btn-retry">إعادة الأسئلة</button>
+    <button class="btn ghost" id="btn-home">رجوع للموضوع الحادي عشر</button>
+  </div>
+
+  <footer>O.Nursing • Dr: Abdullah Shawky<br>الأسئلة من محتوى المحاضرة وأسئلة امتحانات دبلوم المعاهد الفنية الصحية<br><b style="color:#7c2d3e;">الأسئلة خاصة بـ O.Nursing — ممنوع النسخ والنقل</b></footer>
+  <div id="print-note">الأسئلة خاصة بـ O.Nursing — ممنوع النسخ والنقل</div>
+</div>
+
+<script>
+const QUESTIONS = [
+  {"id": 1, "level": "easy", "type": "mcq", "q": "Depression is described as a disorder of:", "options": ["Thought only.", "Mood.", "Memory only.", "Personality only."], "correct": 1, "hint": "It is a MOOD disorder.", "explain": "Depression is a <b>mood disorder</b> that causes a persistent feeling of sadness and loss of interest."},
+  {"id": 2, "level": "easy", "type": "mcq", "q": "Depression causes a persistent feeling of:", "options": ["Happiness and energy.", "Sadness and loss of interest.", "Anger and aggression.", "Fear and panic."], "correct": 1, "hint": "Sadness + losing interest in things.", "explain": "Depression causes a <b>persistent feeling of sadness and loss of interest</b>."},
+  {"id": 3, "level": "easy", "type": "mcq", "q": "Which of the following is a core symptom of Depression?", "options": ["Disturbed sleep.", "Poor concentration.", "Low energy.", "Guilt."], "correct": 2, "hint": "The three core symptoms: low mood, loss of interest, low energy.", "explain": "<b>Low energy</b> is one of the three core symptoms. Disturbed sleep, poor concentration and guilt are associated symptoms, not core symptoms."},
+  {"id": 4, "level": "easy", "type": "mcq", "q": "A diagnosis of Depression is assigned if at least two of the three core symptoms are present every day for:", "options": ["1 week.", "2 weeks.", "1 month.", "6 months."], "correct": 1, "hint": "Two symptoms, every day, for two weeks.", "explain": "A diagnosis is assigned if at least <b>two of the three core symptoms</b> are present <b>every day for 2 weeks</b>."},
+  {"id": 5, "level": "easy", "type": "mcq", "q": "In mild Depression, the symptoms are:", "options": ["Very intense and disabling.", "Less intense, with some impact on functioning.", "Always psychotic.", "Absent."], "correct": 1, "hint": "Mild = less intense.", "explain": "In <b>mild</b> Depression the symptoms are <b>less intense</b> and they have <b>some impact</b> upon the individual's ability to function."},
+  {"id": 6, "level": "easy", "type": "mcq", "q": "In severe Depression, the individual:", "options": ["Has no symptoms at all.", "Has a persistent low mood and finds it difficult to function.", "Functions better than usual.", "Has only one symptom."], "correct": 1, "hint": "Severe = persistent low mood, hard to function.", "explain": "In <b>severe</b> Depression the individual has a <b>persistent low mood</b> and the symptoms are distressing to the point that the individual <b>finds it difficult to function</b>."},
+  {"id": 7, "level": "easy", "type": "mcq", "q": "Depression with psychotic symptoms such as hallucinations and delusions is always described as:", "options": ["Mild.", "Moderate.", "Severe.", "Recurrent."], "correct": 2, "hint": "Psychotic = always severe.", "explain": "Depression with <b>psychotic symptoms</b> such as hallucinations and delusions is <b>always described as severe</b>."},
+  {"id": 8, "level": "easy", "type": "mcq", "q": "A recurrent depressive episode means the individual has experienced:", "options": ["One depressive episode.", "More than one depressive episode.", "A manic episode.", "No episode at all."], "correct": 1, "hint": "Re-current = happening again.", "explain": "A <b>recurrent</b> episode is where an individual has experienced <b>more than one depressive episode</b>."},
+  {"id": 9, "level": "easy", "type": "mcq", "q": "Which of the following is an associated symptom of Depression?", "options": ["Suicidal thoughts or acts.", "Elevated mood.", "Pushed speech.", "Grandiosity."], "correct": 0, "hint": "Suicidal thoughts are listed among the associated symptoms.", "explain": "<b>Suicidal thoughts or acts</b> are among the associated symptoms of Depression (along with disturbed sleep, poor concentration, low self-confidence, poor appetite, agitation, slowing of movements and guilt)."},
+  {"id": 10, "level": "easy", "type": "mcq", "q": "Which of the following is an associated symptom of Depression?", "options": ["Disturbed sleep.", "Increased appetite for everything.", "Racing thoughts.", "Flight of ideas."], "correct": 0, "hint": "Sleep is disturbed in depression.", "explain": "<b>Disturbed sleep</b> is an associated symptom of Depression."},
+  {"id": 11, "level": "easy", "type": "mcq", "q": "Anhedonia is a term that refers to:", "options": ["Psychopathological feeling of sadness.", "Sadness to appropriate loss.", "Inability to enjoy in pleasurable activity.", "Inappropriate affect."], "correct": 2, "hint": "An-hedonia = no pleasure.", "explain": "<b>Anhedonia</b> is the <b>inability to enjoy in pleasurable activity</b>. (The “psychopathological feeling of sadness” is the definition of Depression itself — a classic trap.)"},
+  {"id": 12, "level": "easy", "type": "mcq", "q": "Which of the following is a risk factor for Depression?", "options": ["Family history of Depression.", "High self-esteem.", "Regular physical activity.", "Strong family support."], "correct": 0, "hint": "Depression runs in families.", "explain": "<b>Family history of Depression</b> is a risk factor."},
+  {"id": 13, "level": "easy", "type": "mcq", "q": "Which of the following is a risk factor for Depression?", "options": ["Severe physical illness.", "Good sleep.", "A confiding relationship.", "Stable employment."], "correct": 0, "hint": "A severe physical illness raises the risk.", "explain": "<b>Severe physical illness</b> is a risk factor for Depression."},
+  {"id": 14, "level": "easy", "type": "mcq", "q": "A depressed patient's negative thoughts are commonly about:", "options": ["Only money.", "Themselves, the world and others, and their future.", "Only the past.", "Only food."], "correct": 1, "hint": "Self, world, future — the three directions.", "explain": "Depressed individuals commonly have negative thoughts about <b>themselves (low self-esteem), the world and others, and their future</b>."},
+  {"id": 15, "level": "easy", "type": "tf", "q": "Depressive disorders can develop at any age, from childhood through late adulthood.", "correct": true, "hint": "From childhood to late adulthood — any age.", "explain": "TRUE — depressive disorders can develop at <b>any age, from childhood through late adulthood</b>."},
+  {"id": 16, "level": "med", "type": "mcq", "q": "Major Depression affects approximately:", "options": ["1.48 million people.", "14.8 million people 18 years or older (6.7% of population).", "148 million people.", "0.67% of population."], "correct": 1, "hint": "14.8 million, 6.7%.", "explain": "Major Depression affects approximately <b>14.8 million people 18 years or older</b> and <b>6.7% of population</b>."},
+  {"id": 17, "level": "med", "type": "mcq", "q": "In Egypt, the lifetime prevalence of Depression is:", "options": ["11.4% in urban and 19.7% in rural populations.", "19.7% in urban and 11.4% in rural populations.", "The same everywhere.", "6.7% everywhere."], "correct": 0, "hint": "Urban 11.4, rural 19.7 — rural is higher.", "explain": "The lifetime prevalence of Depression in Egyptian populations is <b>11.4% urban and 19.7% rural</b>."},
+  {"id": 18, "level": "med", "type": "mcq", "q": "The severity of the episode of Depression depends on all of the following EXCEPT:", "options": ["Number of symptoms.", "The severity of the symptoms and the degree of distress.", "Impact upon social functioning.", "The patient's age."], "correct": 3, "hint": "Age is not one of the three factors.", "explain": "Severity depends on: <b>number of symptoms, severity of symptoms and degree of distress, and impact upon social functioning</b>. Age is not a severity factor."},
+  {"id": 19, "level": "med", "type": "mcq", "q": "Which of the following is NOT a risk factor for Depression?", "options": ["Lack of a confiding relationship.", "Genetic predisposition.", "Loss of employment.", "High self-confidence."], "correct": 3, "hint": "High self-confidence protects — it is not a risk.", "explain": "Risk factors are: family history, psychosocial factors (loss of employment, parental loss), <b>lack of a confiding relationship</b>, severe physical illness, and <b>genetic predisposition</b>."},
+  {"id": 20, "level": "med", "type": "mcq", "q": "Depression is usually treated within:", "options": ["A psychiatric hospital only.", "A primary care setting.", "A surgical ward.", "An intensive care unit."], "correct": 1, "hint": "Primary care first — referral only in three situations.", "explain": "Depression is usually treated within a <b>primary care setting</b> without the need to refer to psychiatric services, unless the risk is high, the depression is severe and unresponsive, or the episode is recurrent or part of a bipolar presentation."},
+  {"id": 21, "level": "med", "type": "mcq", "q": "Referral to psychiatric services is needed when:", "options": ["The risk to self and/or others is high.", "The patient is over 18 years old.", "The symptoms are mild.", "The patient asks for a day off."], "correct": 0, "hint": "High risk = refer.", "explain": "Referral is needed when <b>the risk to self and/or others is high</b>."},
+  {"id": 22, "level": "med", "type": "mcq", "q": "Referral to psychiatric services is needed when the depressive episode is:", "options": ["Single and mild.", "Recurrent or part of a bipolar presentation.", "Short and improving.", "In a child only."], "correct": 1, "hint": "Recurrent or bipolar = refer.", "explain": "Referral is needed when the depressive episode is <b>recurrent or part of a bipolar presentation</b>."},
+  {"id": 23, "level": "med", "type": "mcq", "q": "Which of the following is recommended by treatment guidelines for Depression?", "options": ["Cognitive behavioral therapy.", "Insulin shock therapy.", "Prefrontal lobotomy.", "Bloodletting."], "correct": 0, "hint": "CBT is first on the guideline list.", "explain": "<b>Cognitive behavioral therapy (CBT)</b> is recommended by treatment guidelines, along with interpersonal therapy, guided self-help, self-help groups, structured physical activity, behavioral activation, antidepressants, and ECT in severe cases."},
+  {"id": 24, "level": "med", "type": "mcq", "q": "Which of the following is recommended by treatment guidelines for Depression?", "options": ["Interpersonal therapy.", "Hypnosis.", "Acupuncture.", "Isolation."], "correct": 0, "hint": "Interpersonal therapy is on the guideline list.", "explain": "<b>Interpersonal therapy</b> is recommended by treatment guidelines for Depression."},
+  {"id": 25, "level": "med", "type": "mcq", "q": "ECT is recommended in Depression in:", "options": ["All mild cases.", "Severe cases.", "Cases with no symptoms.", "Children only."], "correct": 1, "hint": "ECT = severe cases.", "explain": "<b>ECT</b> is recommended <b>in severe cases</b>."},
+  {"id": 26, "level": "med", "type": "mcq", "q": "Which of the following is a psychological intervention a nurse may deliver, depending on skill?", "options": ["Cognitive restructuring.", "Surgery.", "Prescribing antidepressants.", "ECT administration."], "correct": 0, "hint": "Cognitive restructuring is a nurse-deliverable psychological intervention.", "explain": "<b>Cognitive restructuring</b> is one of the psychological interventions a nurse may deliver (depending on skill), along with behavioral activation, problem solving, relapse prevention, psychosocial interventions, motivational interviewing, and guided self-help."},
+  {"id": 27, "level": "med", "type": "mcq", "q": "Which of the following is a psychological intervention a nurse may deliver?", "options": ["Relapse prevention.", "Blood transfusion.", "Lobotomy.", "Insulin shock."], "correct": 0, "hint": "Relapse prevention is on the nurse's list.", "explain": "<b>Relapse prevention</b> is one of the psychological interventions a nurse may deliver, depending on skill."},
+  {"id": 28, "level": "med", "type": "mcq", "q": "Which of the following is a psychological intervention a nurse may deliver?", "options": ["Motivational interviewing.", "Dialysis.", "Radiotherapy.", "Psychosurgery."], "correct": 0, "hint": "Motivational interviewing is on the nurse's list.", "explain": "<b>Motivational interviewing</b> is one of the psychological interventions a nurse may deliver, depending on skill."},
+  {"id": 29, "level": "med", "type": "mcq", "q": "In planning activities for the depressed patient, especially during the early stages of hospitalization, the best plan is to:", "options": ["Provide a quiet solitary activity only.", "Plan nothing until the patient asks.", "Offer a menu and insist on all activities.", "Provide a structured daily program of activities and encourage the patient to participate."], "correct": 3, "hint": "Structured program + encouragement.", "explain": "The best plan is to <b>provide a structured daily program of activities and encourage the patient to participate</b>. (Book's Question 4.)"},
+  {"id": 30, "level": "med", "type": "mcq", "q": "A depressed patient is ready for discharge. The nurse is comfortable the patient understands the disease when the patient states:", "options": ["“I'll never let this happen to me again.”", "“It's important for me to eat well, exercise, and to take my medication. If I begin to lose my appetite or not sleep well, I've got to get in to see my doctor.”", "“I've learned that I'm a good person and I don't need anyone.”", "“I don't ever want to feel so weak or vulnerable again!”"], "correct": 1, "hint": "Eat well, exercise, take medication, watch for warning signs.", "explain": "Understanding is shown by: <b>“It's important for me to eat well, exercise, and to take my medication. If I begin to lose my appetite or not sleep well, I've got to get in to see my doctor.”</b> (Book's Question 7.)"},
+  {"id": 31, "level": "hard", "type": "tf", "q": "In Egypt, the lifetime prevalence of Depression is higher in urban populations (19.7%) than in rural populations (11.4%).", "correct": false, "hint": "Check which number goes with urban and which with rural.", "explain": "FALSE — it is the other way round: <b>11.4% urban and 19.7% rural</b>. The rural prevalence is higher."},
+  {"id": 32, "level": "hard", "type": "mcq", "q": "According to the monoamine hypothesis, Depression is caused by a deficiency of monoamines, particularly:", "options": ["Dopamine and GABA.", "Noradrenaline and serotonin.", "Acetylcholine and histamine.", "Glutamate and glycine."], "correct": 1, "hint": "NA & 5-HT.", "explain": "The <b>monoamine hypothesis</b> states that depression is caused by a deficiency of monoamines, particularly <b>noradrenaline and serotonin (NA & 5-HT)</b>."},
+  {"id": 33, "level": "hard", "type": "mcq", "q": "Which of the following is a functional role of noradrenaline?", "options": ["Appetite and sleep.", "Vigilance and short-term memory.", "Reward and goal orientation.", "Aggression."], "correct": 1, "hint": "Noradrenaline = vigilance, memory, social behaviour.", "explain": "<b>Noradrenaline</b> is linked to <b>vigilance, short-term memory, and social behaviour</b>. (Appetite, sleep and aggression belong to serotonin; reward and goal orientation to dopamine.)"},
+  {"id": 34, "level": "hard", "type": "mcq", "q": "Which of the following is a functional role of serotonin?", "options": ["Vigilance.", "Reward.", "Appetite, sleep and depressed mood.", "Short-term memory."], "correct": 2, "hint": "Serotonin = mood, appetite, sleep, sexual function.", "explain": "<b>Serotonin</b> is linked to <b>aggression, depressed mood, appetite, sleep, and sexual function</b>."},
+  {"id": 35, "level": "hard", "type": "mcq", "q": "Which of the following is a functional role of dopamine?", "options": ["Vigilance.", "Reward and goal orientation.", "Appetite.", "Sexual function."], "correct": 1, "hint": "Dopamine = reward, goal orientation.", "explain": "<b>Dopamine</b> is linked to <b>reward, excessive function, and goal orientation</b>."},
+  {"id": 36, "level": "hard", "type": "mcq", "q": "“Psychopathological feeling of sadness” is the definition of:", "options": ["Anhedonia.", "Depression.", "Mania.", "Anxiety."], "correct": 1, "hint": "Trap: it sounds like anhedonia, but it defines depression.", "explain": "“<b>Psychopathological feeling of sadness</b>” is the definition of <b>Depression</b> — not anhedonia. Anhedonia is the inability to enjoy pleasurable activity. This distractor appears in the book's Question 2 and in diploma exams."},
+  {"id": 37, "level": "hard", "type": "mcq", "q": "A patient with major Depression, recurrent with psychotic features is admitted. To create a safe environment, the nurse most importantly plans care that deals specifically with the patient's:", "options": ["Disturbed thought processes.", "Imbalanced nutrition.", "Self-care deficit.", "Deficient knowledge."], "correct": 0, "hint": "Psychotic features = disturbed thought processes first.", "explain": "With psychotic features, the priority is the patient's <b>disturbed thought processes</b> — safety comes from managing the psychosis. (Book's Question 6.)"},
+  {"id": 38, "level": "hard", "type": "written", "q": "List the three core symptoms needed for a diagnosis of Depression, and state the time period required.", "model": "1) Low mood.\n2) Loss of interest.\n3) Low energy.\nAt least two of the three must be present every day for 2 weeks.", "hint": "Three core symptoms + the 2-week rule.", "explain": "The three core symptoms are <b>low mood, loss of interest, and low energy</b> — at least <b>two of the three, every day for 2 weeks</b>."},
+  {"id": 39, "level": "hard", "type": "written", "q": "List the three situations in which a depressed patient must be referred to psychiatric services.", "model": "1) The risk to self and/or others is high.\n2) The individual has severe Depression that is unresponsive to treatment.\n3) The depressive episode is recurrent or part of a bipolar presentation.", "hint": "Three referral situations — risk, unresponsive severe, recurrent/bipolar.", "explain": "Referral is needed when: <b>(1) the risk to self and/or others is high, (2) severe Depression is unresponsive to treatment, (3) the episode is recurrent or part of a bipolar presentation</b>."},
+  {"id": 40, "level": "hard", "type": "written", "q": "List the eight associated symptoms of Depression.", "model": "1) Disturbed sleep.\n2) Poor concentration.\n3) Low self-confidence.\n4) Poor appetite.\n5) Suicidal thoughts or acts.\n6) Agitation.\n7) Slowing of movements.\n8) Guilt.", "hint": "Eight associated symptoms — sleep, concentration, confidence, appetite, suicide, agitation, slowing, guilt.", "explain": "The associated symptoms are: <b>disturbed sleep, poor concentration, low self-confidence, poor appetite, suicidal thoughts or acts, agitation, slowing of movements, and guilt</b>."}
+];
+</script>
+
+<script>
+const LVL = {easy:"سهل", med:"متوسط", hard:"صعب"};
+const LVLCLS = {easy:"easy", med:"med", hard:"hard"};
+const KEY = "onursing_topic11_progress_v1";
+let selectedLvl = "all";
+let queue = [], idx = 0, score = 0, answered = 0, results = [];
+let levelStats = {easy:{t:0,c:0}, med:{t:0,c:0}, hard:{t:0,c:0}};
+let locked = false;
+
+function $(id){ return document.getElementById(id); }
+function loadProg(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } }
+function saveProg(p){ try{ localStorage.setItem(KEY, JSON.stringify(p)); }catch(e){} }
+
+function refreshHome(){
+  const p = loadProg();
+  const done = p.done || {}, correct = p.correct || {};
+  const n = Object.keys(done).length;
+  const c = Object.keys(correct).length;
+  $("home-stats").textContent = n ? ("تقدّمك: أجبت على " + n + " سؤال من 40 — إجابات صحيحة: " + c + (p.best!=null ? (" • أفضل نتيجة: " + p.best + "%") : "")) : "ابدأ من السهل وتدرّج — كل سؤال معه تلميح وشرح.";
+  $("btn-resume").classList.toggle("hidden", !n || n>=40);
+}
+document.querySelectorAll("#levels .lvl").forEach(b=>{
+  b.addEventListener("click", ()=>{
+    document.querySelectorAll("#levels .lvl").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on"); selectedLvl = b.dataset.lvl;
+  });
+});
+$("btn-start").addEventListener("click", ()=>startQuiz(false));
+$("btn-resume").addEventListener("click", ()=>startQuiz(true));
+
+function buildQueue(resume){
+  let pool = QUESTIONS.filter(q => selectedLvl==="all" || q.level===selectedLvl);
+  if(resume){
+    const p = loadProg(); const done = p.done || {};
+    pool = pool.filter(q => !done[q.id]);
+    if(!pool.length){ pool = QUESTIONS.filter(q => selectedLvl==="all" || q.level===selectedLvl); }
+  }
+  return pool.slice();
+}
+function startQuiz(resume){
+  queue = buildQueue(resume); idx = 0; score = 0; answered = 0; results = [];
+  levelStats = {easy:{t:0,c:0}, med:{t:0,c:0}, hard:{t:0,c:0}};
+  queue.forEach(q=>{ if(q.type!=="written") levelStats[q.level].t++; });
+  $("home").classList.add("hidden"); $("results").classList.add("hidden"); $("quiz").classList.remove("hidden");
+  renderQ();
+}
+function cur(){ return queue[idx]; }
+function renderQ(){
+  const q = cur(); locked = false;
+  $("prog-fill").style.width = (idx/queue.length*100) + "%";
+  $("q-count").textContent = "سؤال " + (idx+1) + " من " + queue.length;
+  $("q-badge").innerHTML = '<span class="badge '+LVLCLS[q.level]+'">'+LVL[q.level]+'</span>';
+  $("q-score").textContent = "صح: " + score + " / " + answered;
+  $("q-stem").innerHTML = q.q + (q.ar ? '<span class="ar-note">'+q.ar+'</span>' : "");
+  $("q-hint").classList.remove("show"); $("q-hint").textContent = q.hint || "";
+  $("btn-hint").style.display = q.hint ? "" : "none";
+  const ex = $("q-explain"); ex.classList.remove("show","ok","no"); ex.innerHTML = "";
+  const mo = $("q-model"); mo.classList.remove("show"); mo.textContent = "";
+  $("btn-next").classList.add("hidden"); $("btn-finish").classList.add("hidden");
+  const body = $("q-body"); body.innerHTML = "";
+  if(q.type === "mcq"){
+    const box = document.createElement("div"); box.className = "opts";
+    q.options.forEach((op,i)=>{
+      const b = document.createElement("button"); b.className = "opt"; b.textContent = op;
+      b.addEventListener("click", ()=>answerMcq(i, b)); box.appendChild(b);
+    });
+    body.appendChild(box);
+  } else if(q.type === "tf"){
+    const box = document.createElement("div"); box.className = "tf";
+    [["True", true], ["False", false]].forEach(([label, val])=>{
+      const b = document.createElement("button"); b.className = "opt"; b.textContent = label;
+      b.addEventListener("click", ()=>answerTf(val, b)); box.appendChild(b);
+    });
+    body.appendChild(box);
+  } else if(q.type === "written"){
+    const ta = document.createElement("textarea"); ta.placeholder = "اكتب إجابتك هنا…";
+    body.appendChild(ta);
+    const b = document.createElement("button"); b.className = "btn"; b.textContent = "أظهر الإجابة النموذجية";
+    b.addEventListener("click", ()=>{
+      if(locked) return; locked = true;
+      mo.textContent = q.model; mo.classList.add("show");
+      ex.innerHTML = "<b>الشرح:</b> " + q.explain; ex.classList.add("show","ok");
+      b.disabled = true; showNav();
+    });
+    body.appendChild(b);
+  }
+}
+$("btn-hint").addEventListener("click", ()=>{ $("q-hint").classList.toggle("show"); });
+function markProgress(id, ok){
+  const p = loadProg(); p.done = p.done || {}; p.correct = p.correct || {};
+  p.done[id] = true; if(ok) p.correct[id] = true; saveProg(p);
+}
+function finishAnswer(ok){
+  answered++; if(ok) score++;
+  markProgress(cur().id, ok);
+  results.push({id:cur().id, ok:ok});
+  $("q-score").textContent = "صح: " + score + " / " + answered;
+  showNav();
+}
+function showNav(){
+  if(idx < queue.length-1){ $("btn-next").classList.remove("hidden"); }
+  else { $("btn-finish").classList.remove("hidden"); }
+}
+function answerMcq(i, btn){
+  if(locked) return; locked = true;
+  const q = cur(); const ok = (i === q.correct);
+  document.querySelectorAll("#q-body .opt").forEach((el, j)=>{
+    el.disabled = true;
+    if(j === q.correct) el.classList.add("correct");
+    if(j === i && !ok) el.classList.add("wrong");
+  });
+  const ex = $("q-explain");
+  ex.innerHTML = (ok ? "<b>✓ إجابة صحيحة.</b> " : "<b>✗ إجابة خاطئة.</b> الصح: <b>" + q.options[q.correct] + "</b><br>") + q.explain;
+  ex.classList.add("show", ok ? "ok" : "no");
+  finishAnswer(ok);
+}
+function answerTf(val, btn){
+  if(locked) return; locked = true;
+  const q = cur(); const ok = (val === q.correct);
+  document.querySelectorAll("#q-body .opt").forEach(el=>{
+    el.disabled = true;
+    const v = el.textContent === "True";
+    if(v === q.correct) el.classList.add("correct");
+    if(el === btn && !ok) el.classList.add("wrong");
+  });
+  const ex = $("q-explain");
+  ex.innerHTML = (ok ? "<b>✓ إجابة صحيحة.</b> " : "<b>✗ إجابة خاطئة.</b> الصح: <b>" + (q.correct ? "True" : "False") + "</b><br>") + q.explain;
+  ex.classList.add("show", ok ? "ok" : "no");
+  finishAnswer(ok);
+}
+$("btn-next").addEventListener("click", ()=>{ idx++; renderQ(); });
+$("btn-finish").addEventListener("click", showResults);
+function showResults(){
+  $("quiz").classList.add("hidden"); $("results").classList.remove("hidden");
+  const total = results.length || 1;
+  const pct = Math.round(score/total*100);
+  $("res-pct").textContent = pct + "%";
+  const ring = $("ring-fg");
+  ring.style.strokeDashoffset = 408 - (408*pct/100);
+  const p = loadProg(); if(p.best==null || pct > p.best){ p.best = pct; saveProg(p); }
+  let msg = pct>=90 ? "ممتاز! الموضوع ده بقى في جيبك." : pct>=70 ? "كويس جداً — راجع الغلطات وهتبقى ممتاز." : pct>=50 ? "بداية كويسة — راجع الشرح والغلطات وحاول تاني." : "محتاج مراجعة — ارجع للشرح في الملف وحاول تاني.";
+  $("res-line").innerHTML = "أجبت صح على <b>" + score + "</b> من <b>" + total + "</b> سؤال<br>" + msg;
+  let rows = "<tr><th>المستوى</th><th>صح</th><th>من</th></tr>";
+  const agg = {easy:{t:0,c:0}, med:{t:0,c:0}, hard:{t:0,c:0}};
+  results.forEach(r=>{ const q = QUESTIONS.find(x=>x.id===r.id); if(!q) return; agg[q.level].t++; if(r.ok) agg[q.level].c++; });
+  ["easy","med","hard"].forEach(l=>{ if(agg[l].t) rows += "<tr><td>"+LVL[l]+"</td><td>"+agg[l].c+"</td><td>"+agg[l].t+"</td></tr>"; });
+  $("res-table").innerHTML = rows;
+}
+$("btn-retry").addEventListener("click", ()=>startQuiz(false));
+$("btn-home").addEventListener("click", ()=>{
+  $("results").classList.add("hidden"); $("home").classList.remove("hidden"); refreshHome();
+
+/* O.Nursing — QR-only protection: block copying, right-click, printing */
+document.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+document.addEventListener("copy", function(e){ e.preventDefault(); });
+document.addEventListener("cut", function(e){ e.preventDefault(); });
+document.addEventListener("dragstart", function(e){ e.preventDefault(); });
+document.addEventListener("keydown", function(e){
+  if((e.ctrlKey || e.metaKey) && ["c","x","u","s","p","a"].indexOf(e.key.toLowerCase()) !== -1){ e.preventDefault(); }
+});
+});
+refreshHome();
+</script>
+</body>
+</html>
