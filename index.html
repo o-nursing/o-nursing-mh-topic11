@@ -410,7 +410,17 @@ document.addEventListener('DOMContentLoaded',function(){
     b.classList.add('on'); document.getElementById('tq-custom').value=''; });});
 });
 </script>
-</head>
+<style>
+#flashcard .fc-front{padding:0;display:flex;justify-content:flex-start;align-items:stretch;text-align:left;background:#fff;border-radius:15px;overflow:auto}
+#flashcard #fc-qnum{margin:0;background:#682039;color:white;border-bottom:4px solid #c5a05c;direction:rtl;font:bold 17px Tahoma;padding:19px;text-align:right}
+#flashcard #fc-qtitle{font:bold 24px/1.45 Georgia;color:#292339;padding:32px 24px 10px;overflow-wrap:anywhere}
+#flashcard .tap-hint{align-self:flex-start;margin:14px 20px;background:#77253e;color:#fff;border:none;font:16px Tahoma;border-radius:9px;padding:12px 17px;cursor:pointer}
+#flashcard #fc-src{order:4;margin:8px 18px 18px;text-align:right}
+#flashcard .ans-box p,.written p{font:17px/1.65 Arial;white-space:pre-line}
+#flashcard .ans-box p[dir=rtl]{border-top:1px solid #d7b772;padding-top:10px;text-align:right}
+.written{margin:12px auto;padding:14px;background:#fffaf4;border:1px solid #dbc7ab;border-radius:12px;color:#422e36;max-width:960px}
+.written summary{cursor:pointer;color:#76213b;font:bold 16px/1.6 Arial}.written details{padding:12px;border-top:1px solid #dccca9}.written p{color:#302d34}
+</style></head>
 <body>
 
 <div class="bg-pulse">
@@ -452,7 +462,7 @@ document.addEventListener('DOMContentLoaded',function(){
   <!-- =============== HOME =============== -->
   <section id="screen-home" class="screen active">
     <div class="wrap">
-      <div id="home" class="home-layout">
+      <details class="written"><summary>إجابات المقالي في المذكرة ‌ · ‌ ص 86 ‌ · ‌ س١٣ وس١٤</summary><details dir="ltr"><summary>13. List the three core symptoms needed for a diagnosis of Depression, and state the time period required.</summary><p>Low mood, loss of interest and low energy. The course specifies at least two of these three symptoms every day for two weeks.</p><small>Memo pp. 80</small></details><details dir="ltr"><summary>14. List the three factors that determine the severity of a depressive episode, and list the three degrees of severity.</summary><p>Number of symptoms, severity and associated distress, and impact on social functioning.</p><small>Memo pp. 81</small></details></details><div id="home" class="home-layout">
       <aside class="tq-side" id="tq-side">
         <span class="sel-count" id="sel-count">4 أقسام محددة</span>
         <div class="tq-group"><div class="tq-label">نوع الاختبار</div>
@@ -638,10 +648,7 @@ document.addEventListener('DOMContentLoaded',function(){
             <div class="qnum" id="fc-qnum">Q1</div>
             <div class="qtitle" id="fc-qtitle">Question</div>
             <div class="fc-src" id="fc-src"></div>
-            <div class="tap-hint">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4v6h6M20 20v-6h-6"/><path d="M4 10a8 8 0 0114-5M20 14a8 8 0 01-14 5"/></svg>
-              دوس على الكارت عشان تشوف الإجابة
-            </div>
+            <button type="button" class="tap-hint">اعرض الإجابة</button>
           </div>
           <div class="fc-face fc-back" id="fc-answer"></div>
         </div>
@@ -832,9 +839,9 @@ const QUESTIONS = [
    "Consult with the nutritionist, offer the patient several small meals per day, and schedule brief nursing interactions with the patient during these times."
   ],
   "correct": 3,
-  "hint": "Hint: this question is transferred from the topic question page in the memo — think about which section it tests before you choose.",
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo pp.79-85 | Topic 11",
   "explain": "وجبات صغيرة متعددة مع تفاعلات تمريضية قصيرة وقت الأكل هي الأنسب لسوء التغذية.",
-  "src": "Transferred from the memo — Topic 11 question page (Q3)"
+  "src": "Memo pp.79-85 | Topic 11"
  },
  {
   "id": "T11-MCQ-Q7",
@@ -848,9 +855,9 @@ const QUESTIONS = [
    "“I don’t know what happened to me. I’ve always been able to make decisions for myself and for my business. I don’t ever want to feel so weak or vulnerable again!”"
   ],
   "correct": 1,
-  "hint": "Hint: this question is transferred from the topic question page in the memo — think about which section it tests before you choose.",
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo pp.79-85 | Topic 11",
   "explain": "فهم المريض بيبان في الأكل والنوم والدواء وطلب المساعدة بدري عند تغير الشهية أو النوم.",
-  "src": "Transferred from the memo — Topic 11 question page (Q7)"
+  "src": "Memo pp.79-85 | Topic 11"
  },
  {
   "id": "T11-MCQ-Q10",
@@ -864,9 +871,9 @@ const QUESTIONS = [
    "Guilt."
   ],
   "correct": 2,
-  "hint": "Hint: this question is transferred from the topic question page in the memo — think about which section it tests before you choose.",
-  "explain": "الطاقة القليلة عرض أساسي.",
-  "src": "Transferred from the memo — Topic 11 question page (Q10)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.80 | PDF p.81",
+  "explain": "Low energy. (Memo p.80 | PDF p.81)",
+  "src": "Memo p.80 | PDF p.81"
  },
  {
   "id": "T11-MCQ-Q11",
@@ -880,9 +887,9 @@ const QUESTIONS = [
    "Poor appetite."
   ],
   "correct": 3,
-  "hint": "Hint: this question is transferred from the topic question page in the memo — think about which section it tests before you choose.",
-  "explain": "ضعف الشهية عرض مصاحب مش أساسي.",
-  "src": "Transferred from the memo — Topic 11 question page (Q11)"
+  "hint": "Identify the exception. Check which options belong to the same group. Memo p.80 | PDF p.81",
+  "explain": "Poor appetite (Memo p.80 | PDF p.81)",
+  "src": "Memo p.80 | PDF p.81"
  },
  {
   "id": "T11-MCQ-Q12",
@@ -896,9 +903,9 @@ const QUESTIONS = [
    "Recurrent."
   ],
   "correct": 2,
-  "hint": "Hint: this question is transferred from the topic question page in the memo — think about which section it tests before you choose.",
-  "explain": "الاكتئاب مع أعراض ذهانية دايمًا شديد.",
-  "src": "Transferred from the memo — Topic 11 question page (Q12)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.80 | PDF p.81",
+  "explain": "Severe – the individual has a persistent low mood and the symptoms are distressing to the point that the individual finds it difficult to function. An individual can have a single or a recurrent depressive episode; a recurrent episode is where an individual has experienced more than one depressive episode. Depression with psychotic symptoms such as hallucinations and delusions is always described as severe. (Memo p.80 | PDF p.81)",
+  "src": "Memo p.80 | PDF p.81"
  },
  {
   "id": "T11-MCQ-Q13",
@@ -912,9 +919,9 @@ const QUESTIONS = [
    "A manic episode."
   ],
   "correct": 1,
-  "hint": "Hint: this question is transferred from the topic question page in the memo — think about which section it tests before you choose.",
-  "explain": "المتكرر يعني أكتر من نوبة اكتئاب واحدة.",
-  "src": "Transferred from the memo — Topic 11 question page (Q13)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.80 | PDF p.81",
+  "explain": "Severe – the individual has a persistent low mood and the symptoms are distressing to the point that the individual finds it difficult to function. An individual can have a single or a recurrent depressive episode; a recurrent episode is where an individual has experienced more than one depressive episode. Depression with psychotic symptoms such as hallucinations and delusions is always described as severe. (Memo p.80 | PDF p.81)",
+  "src": "Memo p.80 | PDF p.81"
  },
  {
   "id": "T11-MCQ-Q15",
@@ -928,9 +935,9 @@ const QUESTIONS = [
    "Strong family support."
   ],
   "correct": 0,
-  "hint": "Hint: this question is transferred from the topic question page in the memo — think about which section it tests before you choose.",
-  "explain": "غياب علاقة ائتمان/بوح عامل خطر.",
-  "src": "Transferred from the memo — Topic 11 question page (Q15)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.81 | PDF p.82",
+  "explain": "Lack of a confiding relationship (Memo p.81 | PDF p.82)",
+  "src": "Memo p.81 | PDF p.82"
  },
  {
   "id": "T11-MCQ-Q16",
@@ -944,9 +951,9 @@ const QUESTIONS = [
    "The patient asks for antidepressants."
   ],
   "correct": 1,
-  "hint": "Hint: this question is transferred from the topic question page in the memo — think about which section it tests before you choose.",
-  "explain": "الإحالة لازمة لو الخطر على النفس أو الآخرين عالي.",
-  "src": "Transferred from the memo — Topic 11 question page (Q16)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.83 | PDF p.84",
+  "explain": "Depression is usually treated within a primary care setting without the need to refer to psychiatric services, unless the risk to self and/ or others is high, the individual has severe (Memo p.83 | PDF p.84)",
+  "src": "Memo p.83 | PDF p.84"
  },
  {
   "id": "T11-MCQ-Q17",
@@ -960,9 +967,9 @@ const QUESTIONS = [
    "Bloodletting."
   ],
   "correct": 0,
-  "hint": "Hint: this question is transferred from the topic question page in the memo — think about which section it tests before you choose.",
-  "explain": "العلاج المعرفي السلوكي من توصيات الإرشادات.",
-  "src": "Transferred from the memo — Topic 11 question page (Q17)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.83 | PDF p.84",
+  "explain": "Cognitive behavioral therapy (Memo p.83 | PDF p.84)",
+  "src": "Memo p.83 | PDF p.84"
  },
  {
   "id": "T11-MCQ-Q18",
@@ -976,9 +983,9 @@ const QUESTIONS = [
    "Children only."
   ],
   "correct": 1,
-  "hint": "Hint: this question is transferred from the topic question page in the memo — think about which section it tests before you choose.",
-  "explain": "العلاج بالصدمات الكهربائية موصى به في الحالات الشديدة.",
-  "src": "Transferred from the memo — Topic 11 question page (Q18)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.84 | PDF p.85",
+  "explain": "ECT in severe cases. (Memo p.84 | PDF p.85)",
+  "src": "Memo p.84 | PDF p.85"
  },
  {
   "id": "T11-MCQ-Q19",
@@ -992,9 +999,9 @@ const QUESTIONS = [
    "Glutamate and glycine."
   ],
   "correct": 1,
-  "hint": "Hint: this question is transferred from the topic question page in the memo — think about which section it tests before you choose.",
-  "explain": "فرضية الأمينات الأحادية: نقص النورأدرينالين والسيروتونين.",
-  "src": "Transferred from the memo — Topic 11 question page (Q19)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.82 | PDF p.83",
+  "explain": "The monoamine hypothesis states that depression is caused by a deficiency of monoamines, particularly noradrenaline and serotonin. (NA &amp; 5-HT)ً (Memo p.82 | PDF p.83)",
+  "src": "Memo p.82 | PDF p.83"
  },
  {
   "id": "T11-MCQ-Q20",
@@ -1008,9 +1015,9 @@ const QUESTIONS = [
    "Fear and panic."
   ],
   "correct": 1,
-  "hint": "Hint: this question is transferred from the topic question page in the memo — think about which section it tests before you choose.",
-  "explain": "شعور مستمر بالحزن وفقدان الاهتمام.",
-  "src": "Transferred from the memo — Topic 11 question page (Q20)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.79 | PDF p.80",
+  "explain": "Depression disorder as a mood disorder that causes a persistent feeling of sadness and loss of interest. It affects how one feels, thinks and behaves and can lead to a variety of emotional and physical problems. One may have trouble doing normal day-to-day activities, and may feel as if life isn’t worth living. (Memo p.79 | PDF p.80)",
+  "src": "Memo p.79 | PDF p.80"
  },
  {
   "id": "T11-MCQ-Q21",
@@ -1024,9 +1031,9 @@ const QUESTIONS = [
    "Absent."
   ],
   "correct": 1,
-  "hint": "Hint: this question is transferred from the topic question page in the memo — think about which section it tests before you choose.",
-  "explain": "الخفيف: أعراض أقل شدة مع تأثير ما على الأداء.",
-  "src": "Transferred from the memo — Topic 11 question page (Q21)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.80 | PDF p.81",
+  "explain": "Mild – the symptoms are less intense and they have some impact upon the individual’s ability to function. (Memo p.80 | PDF p.81)",
+  "src": "Memo p.80 | PDF p.81"
  },
  {
   "id": "T11-MCQ-Q22",
@@ -1040,9 +1047,9 @@ const QUESTIONS = [
    "Has only one symptom."
   ],
   "correct": 1,
-  "hint": "Hint: this question is transferred from the topic question page in the memo — think about which section it tests before you choose.",
-  "explain": "الشديد: مزاج منخفض مستمر وصعوبة في الأداء.",
-  "src": "Transferred from the memo — Topic 11 question page (Q22)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.80 | PDF p.81",
+  "explain": "Severe – the individual has a persistent low mood and the symptoms are distressing to the point that the individual finds it difficult to function. An individual can have a single or a recurrent depressive episode; a recurrent episode is where an individual has experienced more than one depressive episode. Depression with psychotic symptoms such as hallucinations and delusions is always described as severe. (Memo p.80 | PDF p.81)",
+  "src": "Memo p.80 | PDF p.81"
  },
  {
   "id": "T11-MCQ-Q23",
@@ -1056,9 +1063,9 @@ const QUESTIONS = [
    "Grandiosity."
   ],
   "correct": 0,
-  "hint": "Hint: this question is transferred from the topic question page in the memo — think about which section it tests before you choose.",
-  "explain": "الأفكار أو الأفعال الانتحارية عرض مصاحب.",
-  "src": "Transferred from the memo — Topic 11 question page (Q23)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.80 | PDF p.81",
+  "explain": "Suicidal thoughts or acts (Memo p.80 | PDF p.81)",
+  "src": "Memo p.80 | PDF p.81"
  },
  {
   "id": "T11-MCQ-Q24",
@@ -1072,9 +1079,9 @@ const QUESTIONS = [
    "Stable employment."
   ],
   "correct": 0,
-  "hint": "Hint: this question is transferred from the topic question page in the memo — think about which section it tests before you choose.",
-  "explain": "المرض الجسدي الشديد عامل خطر.",
-  "src": "Transferred from the memo — Topic 11 question page (Q24)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.81 | PDF p.82",
+  "explain": "Severe physical illness (Memo p.81 | PDF p.82)",
+  "src": "Memo p.81 | PDF p.82"
  },
  {
   "id": "T11-MCQ-Q25",
@@ -1088,9 +1095,9 @@ const QUESTIONS = [
    "Only food."
   ],
   "correct": 1,
-  "hint": "Hint: this question is transferred from the topic question page in the memo — think about which section it tests before you choose.",
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo pp.79-85 | Topic 11",
   "explain": "أفكار سلبية عن النفس والعالم والآخرين والمستقبل.",
-  "src": "Transferred from the memo — Topic 11 question page (Q25)"
+  "src": "Memo pp.79-85 | Topic 11"
  },
  {
   "id": "T11-MCQ-Q26",
@@ -1104,9 +1111,9 @@ const QUESTIONS = [
    "High self-confidence."
   ],
   "correct": 3,
-  "hint": "Hint: this question is transferred from the topic question page in the memo — think about which section it tests before you choose.",
+  "hint": "Identify the exception. Check which options belong to the same group. Memo pp.79-85 | Topic 11",
   "explain": "الثقة العالية بالنفس مش عامل خطر؛ قلة الثقة عرض مصاحب.",
-  "src": "Transferred from the memo — Topic 11 question page (Q26)"
+  "src": "Memo pp.79-85 | Topic 11"
  },
  {
   "id": "T11-MCQ-Q27",
@@ -1120,9 +1127,9 @@ const QUESTIONS = [
    "In a child only."
   ],
   "correct": 1,
-  "hint": "Hint: this question is transferred from the topic question page in the memo — think about which section it tests before you choose.",
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo pp.79-85 | Topic 11",
   "explain": "الإحالة لو النوبة متكررة أو جزء من صورة ثنائية القطب.",
-  "src": "Transferred from the memo — Topic 11 question page (Q27)"
+  "src": "Memo pp.79-85 | Topic 11"
  },
  {
   "id": "L-T11-WRITTEN-Q34",
@@ -1130,9 +1137,9 @@ const QUESTIONS = [
   "type": "written",
   "q": "List the interventions recommended by treatment guidelines for Depression, and list the psychological interventions a nurse may deliver.",
   "model": "Guidelines recommend: Cognitive behavioral therapy; Interpersonal therapy; Guided self-help; Self-help groups; Structured physical activity; Behavioral activation; Antidepressants; ECT in severe cases. Psychological interventions a nurse may deliver: Cognitive restructuring; Behavioral activation; Problem solving; Relapse prevention; Psychosocial interventions; Motivational interviewing; Guided self-help.",
-  "hint": "Hint: this question is transferred from the topic question page in the memo — think about which section it tests before you choose.",
+  "hint": "Start with the main headings, then recall one example for each. Memo pp.79-85 | Topic 11",
   "explain": "Guidelines recommend: Cognitive behavioral therapy; Interpersonal therapy; Guided self-help; Self-help groups; Structured physical activity; Behavioral activation; Antidepressants; ECT in severe cases. Psychological interventions a nurse may deliver: Cognitive restructuring; Behavioral activation; Problem solving; Relapse prevention; Psychosocial interventions; Motivational interviewing; Guided self-help.",
-  "src": "Transferred from the memo — Topic 11 question page (Q34)"
+  "src": "Memo pp.79-85 | Topic 11"
  },
  {
   "id": "T11-GEN-01",
@@ -1147,8 +1154,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Hint: review 1. Introduction & Definition in the memo — the answer is stated there.",
-  "explain": "شعور مستمر بالحزن وفقدان الاهتمام.",
-  "src": "p.100 — 1. Introduction & Definition"
+  "explain": "Depression disorder as a mood disorder that causes a persistent feeling of sadness and loss of interest. It affects how one feels, thinks and behaves and can lead to a variety of emotional and physical problems. One may have trouble doing normal day-to-day activities, and may feel as if life isn’t worth living. (Memo p.79 | PDF p.80)",
+  "src": "Memo p.79 | PDF p.80"
  },
  {
   "id": "T11-GEN-02",
@@ -1163,8 +1170,8 @@ const QUESTIONS = [
   ],
   "correct": 1,
   "hint": "Hint: review 1. Introduction & Definition in the memo — the answer is stated there.",
-  "explain": "بيأثر في الإحساس والتفكير والسلوك.",
-  "src": "p.100 — 1. Introduction & Definition"
+  "explain": "Depression disorder as a mood disorder that causes a persistent feeling of sadness and loss of interest. It affects how one feels, thinks and behaves and can lead to a variety of emotional and physical problems. One may have trouble doing normal day-to-day activities, and may feel as if life isn’t worth living. (Memo p.79 | PDF p.80)",
+  "src": "Memo p.79 | PDF p.80"
  },
  {
   "id": "T11-GEN-03",
@@ -1179,8 +1186,8 @@ const QUESTIONS = [
   ],
   "correct": 2,
   "hint": "Hint: review 1. Introduction & Definition in the memo — the answer is stated there.",
-  "explain": "صعوبة في الأنشطة اليومية العادية.",
-  "src": "p.100 — 1. Introduction & Definition"
+  "explain": "Depression disorder as a mood disorder that causes a persistent feeling of sadness and loss of interest. It affects how one feels, thinks and behaves and can lead to a variety of emotional and physical problems. One may have trouble doing normal day-to-day activities, and may feel as if life isn’t worth living. (Memo p.79 | PDF p.80)",
+  "src": "Memo p.79 | PDF p.80"
  },
  {
   "id": "T11-GEN-04",
@@ -1195,8 +1202,8 @@ const QUESTIONS = [
   ],
   "correct": 3,
   "hint": "Hint: review 1. Introduction & Definition in the memo — the answer is stated there.",
-  "explain": "ممكن يتطور في أي سن من الطفولة لآخر العمر.",
-  "src": "p.100 — 1. Introduction & Definition"
+  "explain": "Depressive disorders can develop at any age, from childhood through late adulthood. Major (Memo p.79 | PDF p.80)",
+  "src": "Memo p.79 | PDF p.80"
  },
  {
   "id": "T11-GEN-05",
@@ -1211,8 +1218,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Hint: review 1. Introduction & Definition in the memo — the answer is stated there.",
-  "explain": "أرقام الكتاب: 14.8 مليون و6.7%.",
-  "src": "p.100 — 1. Introduction & Definition"
+  "explain": "Depression affects approximately 14.8 million people 18 years or older and 6.7% of population. (Memo p.79 | PDF p.80)",
+  "src": "Memo p.79 | PDF p.80"
  },
  {
   "id": "T11-GEN-06",
@@ -1227,8 +1234,8 @@ const QUESTIONS = [
   ],
   "correct": 1,
   "hint": "Hint: review 1. Introduction & Definition in the memo — the answer is stated there.",
-  "explain": "حضر 11.4% وريف 19.7% — خد بالك من الترتيب.",
-  "src": "p.100 — 1. Introduction & Definition"
+  "explain": "The Arabic version of the Diagnostic Interview Schedule, the lifetime prevalence of Depression in urban and rural Egyptian populations to be 11.4 and 19.7%, respectively. (Memo p.79 | PDF p.80)",
+  "src": "Memo p.79 | PDF p.80"
  },
  {
   "id": "T11-GEN-07",
@@ -1243,8 +1250,8 @@ const QUESTIONS = [
   ],
   "correct": 2,
   "hint": "Hint: review Definitions in the memo — the answer is stated there.",
-  "explain": "كآبة وعدم كفاية بيؤدوا للانسحاب.",
-  "src": "p.100 — Definitions"
+  "explain": "Depression is an emotional state of mind characterized by feelings of gloom and inadequacy, leading to withdrawal. (Memo p.79 | PDF p.80)",
+  "src": "Memo p.79 | PDF p.80"
  },
  {
   "id": "T11-GEN-08",
@@ -1259,8 +1266,8 @@ const QUESTIONS = [
   ],
   "correct": 3,
   "hint": "Hint: review Definitions in the memo — the answer is stated there.",
-  "explain": "حزن مفرط ومزاج منخفض مستمر وفقدان متعة واهتمام.",
-  "src": "p.100 — Definitions"
+  "explain": "Or — Depression is a mental state of excessive sadness characterized by persistently low mood, loss of pleasure and loss of pleasure interest. (Memo p.79 | PDF p.80)",
+  "src": "Memo p.79 | PDF p.80"
  },
  {
   "id": "T11-GEN-09",
@@ -1275,8 +1282,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Hint: review 2. Diagnosis in Terms of Severity in the memo — the answer is stated there.",
-  "explain": "التشخيص بيوصف من حيث الشدة.",
-  "src": "p.101 — 2. Diagnosis in Terms of Severity"
+  "explain": "The Diagnosis of Depression is usually described in Terms of Severity: (Memo p.80 | PDF p.81)",
+  "src": "Memo p.80 | PDF p.81"
  },
  {
   "id": "T11-GEN-10",
@@ -1291,8 +1298,8 @@ const QUESTIONS = [
   ],
   "correct": 1,
   "hint": "Hint: review 2. Diagnosis in Terms of Severity in the memo — the answer is stated there.",
-  "explain": "المتوسط: أعراض أكتر وتأثير أكبر على الأداء.",
-  "src": "p.101 — 2. Diagnosis in Terms of Severity"
+  "explain": "Moderate – more of the symptoms are present and they have a greater impact upon the individual’s ability to function. (Memo p.80 | PDF p.81)",
+  "src": "Memo p.80 | PDF p.81"
  },
  {
   "id": "T11-GEN-11",
@@ -1307,8 +1314,8 @@ const QUESTIONS = [
   ],
   "correct": 2,
   "hint": "Hint: review 2. Diagnosis (Core symptoms) in the memo — the answer is stated there.",
-  "explain": "عرضين أساسيين كل يوم لمدة أسبوعين.",
-  "src": "p.101 — 2. Diagnosis (Core symptoms)"
+  "explain": "A diagnosis of Depression is assigned if at least two of the three core symptoms are present every day for 2 weeks: (Memo p.80 | PDF p.81)",
+  "src": "Memo p.80 | PDF p.81"
  },
  {
   "id": "T11-GEN-12",
@@ -1323,8 +1330,8 @@ const QUESTIONS = [
   ],
   "correct": 3,
   "hint": "Hint: review 2. Diagnosis (Core symptoms) in the memo — the answer is stated there.",
-  "explain": "فقدان الاهتمام عرض أساسي.",
-  "src": "p.101 — 2. Diagnosis (Core symptoms)"
+  "explain": "A diagnosis of Depression is assigned if at least two of the three core symptoms are present every day for 2 weeks: (Memo p.80 | PDF p.81)",
+  "src": "Memo p.80 | PDF p.81"
  },
  {
   "id": "T11-GEN-13",
@@ -1339,8 +1346,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Hint: review 2. Diagnosis (Associated symptoms) in the memo — the answer is stated there.",
-  "explain": "اضطراب النوم عرض مصاحب.",
-  "src": "p.101 — 2. Diagnosis (Associated symptoms)"
+  "explain": "Associated symptoms include: (Memo p.80 | PDF p.81)",
+  "src": "Memo p.80 | PDF p.81"
  },
  {
   "id": "T11-GEN-14",
@@ -1355,8 +1362,8 @@ const QUESTIONS = [
   ],
   "correct": 1,
   "hint": "Hint: review 2. Diagnosis (Associated symptoms) in the memo — the answer is stated there.",
-  "explain": "الشعور بالذنب عرض مصاحب.",
-  "src": "p.101 — 2. Diagnosis (Associated symptoms)"
+  "explain": "Associated symptoms include: (Memo p.80 | PDF p.81)",
+  "src": "Memo p.80 | PDF p.81"
  },
  {
   "id": "T11-GEN-15",
@@ -1372,7 +1379,7 @@ const QUESTIONS = [
   "correct": 2,
   "hint": "Hint: review 2. Diagnosis (Associated symptoms) in the memo — the answer is stated there.",
   "explain": "المزاج المرتفع مش في قائمة الأعراض المصاحبة.",
-  "src": "p.101 — 2. Diagnosis (Associated symptoms)"
+  "src": "Memo pp.79-85 | Topic 11"
  },
  {
   "id": "T11-GEN-16",
@@ -1388,7 +1395,7 @@ const QUESTIONS = [
   "correct": 3,
   "hint": "Hint: review 3. Severity Factors in the memo — the answer is stated there.",
   "explain": "الشدة: عدد الأعراض وشدتها والضيق والتأثير الاجتماعي.",
-  "src": "p.102 — 3. Severity Factors"
+  "src": "Memo pp.79-85 | Topic 11"
  },
  {
   "id": "T11-GEN-17",
@@ -1404,7 +1411,7 @@ const QUESTIONS = [
   "correct": 0,
   "hint": "Hint: review 3. Clinical Features in the memo — the answer is stated there.",
   "explain": "أفكار سلبية عن النفس والعالم والآخرين والمستقبل.",
-  "src": "p.102 — 3. Clinical Features"
+  "src": "Memo pp.79-85 | Topic 11"
  },
  {
   "id": "T11-GEN-18",
@@ -1420,7 +1427,7 @@ const QUESTIONS = [
   "correct": 1,
   "hint": "Hint: review 3. Risk Factors in the memo — the answer is stated there.",
   "explain": "التاريخ العائلي عامل خطر.",
-  "src": "p.102 — 3. Risk Factors"
+  "src": "Memo pp.79-85 | Topic 11"
  },
  {
   "id": "T11-GEN-19",
@@ -1435,8 +1442,8 @@ const QUESTIONS = [
   ],
   "correct": 2,
   "hint": "Hint: review 3. Risk Factors in the memo — the answer is stated there.",
-  "explain": "فقدان الشغل وفقدان أحد الوالدين عوامل نفسية اجتماعية.",
-  "src": "p.102 — 3. Risk Factors"
+  "explain": "Psychosocial factors such as loss of employment, parental loss (Memo p.81 | PDF p.82)",
+  "src": "Memo p.81 | PDF p.82"
  },
  {
   "id": "T11-GEN-20",
@@ -1452,7 +1459,7 @@ const QUESTIONS = [
   "correct": 3,
   "hint": "Hint: review 3. Risk Factors in the memo — the answer is stated there.",
   "explain": "الثقة العالية مش عامل خطر.",
-  "src": "p.102 — 3. Risk Factors"
+  "src": "Memo pp.79-85 | Topic 11"
  },
  {
   "id": "T11-GEN-21",
@@ -1467,8 +1474,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Hint: review 4. Mechanism of Depression in the memo — the answer is stated there.",
-  "explain": "نقص النورأدرينالين والسيروتونين.",
-  "src": "p.103 — 4. Mechanism of Depression"
+  "explain": "The monoamine hypothesis states that depression is caused by a deficiency of monoamines, particularly noradrenaline and serotonin. (NA &amp; 5-HT)ً (Memo p.82 | PDF p.83)",
+  "src": "Memo p.82 | PDF p.83"
  },
  {
   "id": "T11-GEN-22",
@@ -1483,8 +1490,8 @@ const QUESTIONS = [
   ],
   "correct": 1,
   "hint": "Hint: review 4. Mechanism of Depression in the memo — the answer is stated there.",
-  "explain": "النورأدرينالين: يقظة وذاكرة قصيرة المدى وسلوك اجتماعي.",
-  "src": "p.103 — 4. Mechanism of Depression"
+  "explain": "Functional roles of brain monoamines: Noradrenaline — vigilance, short-term memory, social behaviour; Dopamine — reward, executive functioning, goal orientation; Serotonin — aggression, depressed mood, appetite, sleep, sexual function. (Memo p.82 | PDF p.83)",
+  "src": "Memo p.82 | PDF p.83"
  },
  {
   "id": "T11-GEN-23",
@@ -1499,8 +1506,8 @@ const QUESTIONS = [
   ],
   "correct": 2,
   "hint": "Hint: review 4. Mechanism of Depression in the memo — the answer is stated there.",
-  "explain": "الدوبامين: مكافأة ووظائف تنفيذية وتوجه نحو الهدف.",
-  "src": "p.103 — 4. Mechanism of Depression"
+  "explain": "Functional roles of brain monoamines: Noradrenaline — vigilance, short-term memory, social behaviour; Dopamine — reward, executive functioning, goal orientation; Serotonin — aggression, depressed mood, appetite, sleep, sexual function. (Memo p.82 | PDF p.83)",
+  "src": "Memo p.82 | PDF p.83"
  },
  {
   "id": "T11-GEN-24",
@@ -1515,8 +1522,8 @@ const QUESTIONS = [
   ],
   "correct": 3,
   "hint": "Hint: review 4. Mechanism of Depression in the memo — the answer is stated there.",
-  "explain": "السيروتونين: عدوانية ومزاج مكتئب وشهية ونوم ووظيفة جنسية.",
-  "src": "p.103 — 4. Mechanism of Depression"
+  "explain": "Functional roles of brain monoamines: Noradrenaline — vigilance, short-term memory, social behaviour; Dopamine — reward, executive functioning, goal orientation; Serotonin — aggression, depressed mood, appetite, sleep, sexual function. (Memo p.82 | PDF p.83)",
+  "src": "Memo p.82 | PDF p.83"
  },
  {
   "id": "T11-GEN-25",
@@ -1531,8 +1538,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Hint: review Treatment in the memo — the answer is stated there.",
-  "explain": "عادة في الرعاية الأولية من غير إحالة إلا في حالات معينة.",
-  "src": "p.104 — Treatment"
+  "explain": "Depression is usually treated within a primary care setting without the need to refer to psychiatric services, unless the risk to self and/ or others is high, the individual has severe (Memo p.83 | PDF p.84)",
+  "src": "Memo p.83 | PDF p.84"
  },
  {
   "id": "T11-GEN-26",
@@ -1548,7 +1555,7 @@ const QUESTIONS = [
   "correct": 1,
   "hint": "Hint: review Treatment in the memo — the answer is stated there.",
   "explain": "الإحالة عند خطر عالي أو شدة لا تستجيب أو تكرار أو صورة ثنائية القطب.",
-  "src": "p.104 — Treatment"
+  "src": "Memo pp.79-85 | Topic 11"
  },
  {
   "id": "T11-GEN-27",
@@ -1564,7 +1571,7 @@ const QUESTIONS = [
   "correct": 2,
   "hint": "Hint: review Treatment Guidelines in the memo — the answer is stated there.",
   "explain": "العلاج بين الأشخاص من توصيات الإرشادات.",
-  "src": "p.104 — Treatment Guidelines"
+  "src": "Memo pp.79-85 | Topic 11"
  },
  {
   "id": "T11-GEN-28",
@@ -1580,7 +1587,7 @@ const QUESTIONS = [
   "correct": 3,
   "hint": "Hint: review Treatment Guidelines in the memo — the answer is stated there.",
   "explain": "النشاط البدني المنظم موصى به.",
-  "src": "p.105 — Treatment Guidelines"
+  "src": "Memo pp.79-85 | Topic 11"
  },
  {
   "id": "T11-GEN-29",
@@ -1595,8 +1602,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Hint: review Treatment Guidelines in the memo — the answer is stated there.",
-  "explain": "الصدمات الكهربائية في الحالات الشديدة.",
-  "src": "p.105 — Treatment Guidelines"
+  "explain": "ECT in severe cases. (Memo p.84 | PDF p.85)",
+  "src": "Memo p.84 | PDF p.85"
  },
  {
   "id": "T11-GEN-30",
@@ -1612,7 +1619,7 @@ const QUESTIONS = [
   "correct": 1,
   "hint": "Hint: review Psychological Interventions in the memo — the answer is stated there.",
   "explain": "إعادة البناء المعرفي تدخل نفسي تمريضي.",
-  "src": "p.105 — Psychological Interventions"
+  "src": "Memo pp.79-85 | Topic 11"
  },
  {
   "id": "T11-GEN-31",
@@ -1628,7 +1635,7 @@ const QUESTIONS = [
   "correct": 2,
   "hint": "Hint: review Psychological Interventions in the memo — the answer is stated there.",
   "explain": "المقابلة التحفيزية تدخل نفسي.",
-  "src": "p.105 — Psychological Interventions"
+  "src": "Memo pp.79-85 | Topic 11"
  },
  {
   "id": "T11-GEN-32",
@@ -1644,7 +1651,7 @@ const QUESTIONS = [
   "correct": 3,
   "hint": "Hint: review Psychological Interventions in the memo — the answer is stated there.",
   "explain": "استئصال الفص الجبهي مش في القائمة.",
-  "src": "p.105 — Psychological Interventions"
+  "src": "Memo pp.79-85 | Topic 11"
  },
  {
   "id": "T11-GEN-33",
@@ -1653,8 +1660,8 @@ const QUESTIONS = [
   "q": "Depression is a disorder of mood.",
   "correct": true,
   "hint": "Hint: review 1. Introduction & Definition in the memo — the answer is stated there.",
-  "explain": "صح — اضطراب مزاج.",
-  "src": "p.100 — 1. Introduction & Definition"
+  "explain": "Depression disorder as a mood disorder that causes a persistent feeling of sadness and loss of interest. It affects how one feels, thinks and behaves and can lead to a variety of emotional and physical problems. One may have trouble doing normal day-to-day activities, and may feel as if life isn’t worth living. (Memo p.79 | PDF p.80)",
+  "src": "Memo p.79 | PDF p.80"
  },
  {
   "id": "T11-GEN-34",
@@ -1663,8 +1670,8 @@ const QUESTIONS = [
   "q": "Depression can lead to a variety of emotional and physical problems.",
   "correct": true,
   "hint": "Hint: review 1. Introduction & Definition in the memo — the answer is stated there.",
-  "explain": "صح — ممكن يعمل مشاكل عاطفية وجسدية متنوعة.",
-  "src": "p.100 — 1. Introduction & Definition"
+  "explain": "Depression disorder as a mood disorder that causes a persistent feeling of sadness and loss of interest. It affects how one feels, thinks and behaves and can lead to a variety of emotional and physical problems. One may have trouble doing normal day-to-day activities, and may feel as if life isn’t worth living. (Memo p.79 | PDF p.80)",
+  "src": "Memo p.79 | PDF p.80"
  },
  {
   "id": "T11-GEN-35",
@@ -1674,7 +1681,7 @@ const QUESTIONS = [
   "correct": false,
   "hint": "Hint: review 1. Introduction & Definition in the memo — the answer is stated there.",
   "explain": "غلط — ممكن في أي سن من الطفولة لآخر العمر.",
-  "src": "p.100 — 1. Introduction & Definition"
+  "src": "Memo pp.79-85 | Topic 11"
  },
  {
   "id": "T11-GEN-36",
@@ -1684,7 +1691,7 @@ const QUESTIONS = [
   "correct": false,
   "hint": "Hint: review 1. Introduction & Definition in the memo — the answer is stated there.",
   "explain": "غلط — حضر 11.4% وريف 19.7%.",
-  "src": "p.100 — 1. Introduction & Definition"
+  "src": "Memo pp.79-85 | Topic 11"
  },
  {
   "id": "T11-GEN-37",
@@ -1693,8 +1700,8 @@ const QUESTIONS = [
   "q": "In mild Depression, symptoms are less intense with some impact on functioning.",
   "correct": true,
   "hint": "Hint: review 2. Diagnosis in Terms of Severity in the memo — the answer is stated there.",
-  "explain": "صح — الخفيف أقل شدة مع تأثير ما.",
-  "src": "p.101 — 2. Diagnosis in Terms of Severity"
+  "explain": "Mild – the symptoms are less intense and they have some impact upon the individual’s ability to function. (Memo p.80 | PDF p.81)",
+  "src": "Memo p.80 | PDF p.81"
  },
  {
   "id": "T11-GEN-38",
@@ -1703,8 +1710,8 @@ const QUESTIONS = [
   "q": "Depression with psychotic symptoms is always described as severe.",
   "correct": true,
   "hint": "Hint: review 2. Diagnosis in Terms of Severity in the memo — the answer is stated there.",
-  "explain": "صح — مع أعراض ذهانية دايمًا شديد.",
-  "src": "p.101 — 2. Diagnosis in Terms of Severity"
+  "explain": "Severe – the individual has a persistent low mood and the symptoms are distressing to the point that the individual finds it difficult to function. An individual can have a single or a recurrent depressive episode; a recurrent episode is where an individual has experienced more than one depressive episode. Depression with psychotic symptoms such as hallucinations and delusions is always described as severe. (Memo p.80 | PDF p.81)",
+  "src": "Memo p.80 | PDF p.81"
  },
  {
   "id": "T11-GEN-39",
@@ -1713,8 +1720,8 @@ const QUESTIONS = [
   "q": "A recurrent episode means more than one depressive episode.",
   "correct": true,
   "hint": "Hint: review 2. Diagnosis in Terms of Severity in the memo — the answer is stated there.",
-  "explain": "صح — المتكرر أكتر من نوبة.",
-  "src": "p.101 — 2. Diagnosis in Terms of Severity"
+  "explain": "Severe – the individual has a persistent low mood and the symptoms are distressing to the point that the individual finds it difficult to function. An individual can have a single or a recurrent depressive episode; a recurrent episode is where an individual has experienced more than one depressive episode. Depression with psychotic symptoms such as hallucinations and delusions is always described as severe. (Memo p.80 | PDF p.81)",
+  "src": "Memo p.80 | PDF p.81"
  },
  {
   "id": "T11-GEN-40",
@@ -1724,7 +1731,7 @@ const QUESTIONS = [
   "correct": true,
   "hint": "Hint: review 2. Diagnosis (Core symptoms) in the memo — the answer is stated there.",
   "explain": "صح — الأعراض الأساسية التلاتة.",
-  "src": "p.101 — 2. Diagnosis (Core symptoms)"
+  "src": "Memo pp.79-85 | Topic 11"
  },
  {
   "id": "T11-GEN-41",
@@ -1734,7 +1741,7 @@ const QUESTIONS = [
   "correct": false,
   "hint": "Hint: review 2. Diagnosis (Associated symptoms) in the memo — the answer is stated there.",
   "explain": "غلط — ضعف الشهية عرض مصاحب.",
-  "src": "p.101 — 2. Diagnosis (Associated symptoms)"
+  "src": "Memo pp.79-85 | Topic 11"
  },
  {
   "id": "T11-GEN-42",
@@ -1744,7 +1751,7 @@ const QUESTIONS = [
   "correct": true,
   "hint": "Hint: review 2. Diagnosis (Associated symptoms) in the memo — the answer is stated there.",
   "explain": "صح — أفكار أو أفعال انتحارية مصاحبة.",
-  "src": "p.101 — 2. Diagnosis (Associated symptoms)"
+  "src": "Memo pp.79-85 | Topic 11"
  },
  {
   "id": "T11-GEN-43",
@@ -1754,7 +1761,7 @@ const QUESTIONS = [
   "correct": false,
   "hint": "Hint: review 3. Severity Factors in the memo — the answer is stated there.",
   "explain": "غلط — بيعتمد على العدد والشدة والتأثير الاجتماعي.",
-  "src": "p.102 — 3. Severity Factors"
+  "src": "Memo pp.79-85 | Topic 11"
  },
  {
   "id": "T11-GEN-44",
@@ -1764,7 +1771,7 @@ const QUESTIONS = [
   "correct": true,
   "hint": "Hint: review 3. Clinical Features in the memo — the answer is stated there.",
   "explain": "صح — ممكن أفكار عن الموت والانتحار.",
-  "src": "p.102 — 3. Clinical Features"
+  "src": "Memo pp.79-85 | Topic 11"
  },
  {
   "id": "T11-GEN-45",
@@ -1774,7 +1781,7 @@ const QUESTIONS = [
   "correct": true,
   "hint": "Hint: review 3. Risk Factors in the memo — the answer is stated there.",
   "explain": "صح — غياب علاقة بوح عامل خطر.",
-  "src": "p.102 — 3. Risk Factors"
+  "src": "Memo pp.79-85 | Topic 11"
  },
  {
   "id": "T11-GEN-46",
@@ -1784,7 +1791,7 @@ const QUESTIONS = [
   "correct": false,
   "hint": "Hint: review 4. Mechanism of Depression in the memo — the answer is stated there.",
   "explain": "غلط — فرضية لتفسير الاكتئاب، مش سبب وحيد مثبت.",
-  "src": "p.103 — 4. Mechanism of Depression"
+  "src": "Memo pp.79-85 | Topic 11"
  },
  {
   "id": "T11-GEN-47",
@@ -1794,7 +1801,7 @@ const QUESTIONS = [
   "correct": true,
   "hint": "Hint: review Treatment in the memo — the answer is stated there.",
   "explain": "صح — رعاية أولية عادة مع إحالة عند الخطر وغيره.",
-  "src": "p.104 — Treatment"
+  "src": "Memo pp.79-85 | Topic 11"
  },
  {
   "id": "T11-GEN-48",
@@ -1804,7 +1811,7 @@ const QUESTIONS = [
   "correct": true,
   "hint": "Hint: review Treatment Guidelines in the memo — the answer is stated there.",
   "explain": "صح — مضادات الاكتئاب ضمن التوصيات.",
-  "src": "p.105 — Treatment Guidelines"
+  "src": "Memo pp.79-85 | Topic 11"
  },
  {
   "id": "T11-GEN-49",
@@ -1814,7 +1821,7 @@ const QUESTIONS = [
   "correct": true,
   "hint": "Hint: review Treatment Guidelines / Psychological Interventions in the memo — the answer is stated there.",
   "explain": "صح — التنشيط السلوكي في القائمتين.",
-  "src": "p.105 — Treatment Guidelines / Psychological Interventions"
+  "src": "Memo pp.79-85 | Topic 11"
  },
  {
   "id": "T11-GEN-50",
@@ -1824,7 +1831,7 @@ const QUESTIONS = [
   "correct": true,
   "hint": "Hint: review Psychological Interventions in the memo — the answer is stated there.",
   "explain": "صح — المساعدة الذاتية الموجهة تدخل نفسي.",
-  "src": "p.105 — Psychological Interventions"
+  "src": "Memo pp.79-85 | Topic 11"
  },
  {
   "id": "T11-GEN-51",
@@ -1834,7 +1841,7 @@ const QUESTIONS = [
   "correct": false,
   "hint": "Hint: review Treatment Guidelines in the memo — the answer is stated there.",
   "explain": "غلط — في الحالات الشديدة بس.",
-  "src": "p.105 — Treatment Guidelines"
+  "src": "Memo pp.79-85 | Topic 11"
  },
  {
   "id": "L-T11-GEN-52",
@@ -1844,7 +1851,7 @@ const QUESTIONS = [
   "model": "Low mood — Loss of interest — Low energy. At least two of the three core symptoms present every day for 2 weeks.",
   "hint": "Hint: review 2. Diagnosis (Core symptoms) in the memo — the answer is stated there.",
   "explain": "Low mood — Loss of interest — Low energy. At least two of the three core symptoms present every day for 2 weeks.",
-  "src": "p.101 — 2. Diagnosis (Core symptoms)"
+  "src": "Memo p.80 | PDF p.81"
  },
  {
   "id": "L-T11-GEN-53",
@@ -1854,7 +1861,7 @@ const QUESTIONS = [
   "model": "Disturbed sleep — Poor concentration — Low self-confidence — Poor appetite — Suicidal thoughts or acts — Agitation — Slowing of movements — Guilt.",
   "hint": "Hint: review 2. Diagnosis (Associated symptoms) in the memo — the answer is stated there.",
   "explain": "Disturbed sleep — Poor concentration — Low self-confidence — Poor appetite — Suicidal thoughts or acts — Agitation — Slowing of movements — Guilt.",
-  "src": "p.101 — 2. Diagnosis (Associated symptoms)"
+  "src": "Memo pp.79-85 | Topic 11"
  },
  {
   "id": "L-T11-GEN-54",
@@ -1864,7 +1871,7 @@ const QUESTIONS = [
   "model": "Family history of Depression — Psychosocial factors such as loss of employment, parental loss — Lack of a confiding relationship — Severe physical illness — Genetic predisposition.",
   "hint": "Hint: review 3. Risk Factors in the memo — the answer is stated there.",
   "explain": "Family history of Depression — Psychosocial factors such as loss of employment, parental loss — Lack of a confiding relationship — Severe physical illness — Genetic predisposition.",
-  "src": "p.102 — 3. Risk Factors"
+  "src": "Memo pp.79-85 | Topic 11"
  },
  {
   "id": "L-T11-GEN-55",
@@ -1874,7 +1881,7 @@ const QUESTIONS = [
   "model": "When the risk to self and/or others is high, the individual has severe Depression that is unresponsive to treatment, or the depressive episode is recurrent or part of a Bipolar presentation. Otherwise Depression is usually treated within primary care.",
   "hint": "Hint: review Treatment in the memo — the answer is stated there.",
   "explain": "When the risk to self and/or others is high, the individual has severe Depression that is unresponsive to treatment, or the depressive episode is recurrent or part of a Bipolar presentation. Otherwise Depression is usually treated within primary care.",
-  "src": "p.104 — Treatment"
+  "src": "Memo p.83 | PDF p.84"
  }
 ];
 const AM_MCQ = [];
@@ -1882,182 +1889,182 @@ const AM_QA = [
  {
   "id": "T11-CARD-01",
   "q": "What is Depression?",
-  "a": "A mood disorder that causes a persistent feeling of sadness and loss of interest; it affects how one feels, thinks and behaves. — اضطراب مزاج بحزن مستمر وفقدان اهتمام.",
-  "src": "p.100 — 1. Introduction & Definition"
+  "a": "A mood disorder that causes a persistent feeling of sadness and loss of interest; it affects how one feels, thinks and behaves.\nاضطراب مزاج بحزن مستمر وفقدان اهتمام.",
+  "src": "Memo p.79 | PDF p.80"
  },
  {
   "id": "T11-CARD-02",
   "q": "⚠ Trap: 'Psychopathological feeling of sadness' is…?",
-  "a": "The definition of Depression (not Anhedonia). Anhedonia is inability to enjoy pleasurable activity. — تعريف الاكتئاب مش فقدان الاستمتاع.",
-  "src": "p.100 — Definitions"
+  "a": "The definition of Depression (not Anhedonia). Anhedonia is inability to enjoy pleasurable activity.\nتعريف الاكتئاب مش فقدان الاستمتاع.",
+  "src": "Memo pp.79-85 | Topic 11"
  },
  {
   "id": "T11-CARD-03",
   "q": "Book figures for Major Depression?",
-  "a": "Approximately 14.8 million people 18 years or older and 6.7% of population (book figures; country/year/period not specified in the book). — أرقام الكتاب كما هي.",
-  "src": "p.100 — 1. Introduction & Definition"
+  "a": "Approximately 14.8 million people 18 years or older and 6.7% of population (book figures; country/year/period not specified in the book).\nأرقام الكتاب كما هي.",
+  "src": "Memo p.79 | PDF p.80"
  },
  {
   "id": "T11-CARD-04",
   "q": "Egypt prevalence figures?",
-  "a": "Lifetime prevalence: urban 11.4% and rural 19.7% (Arabic version of the Diagnostic Interview Schedule). — حضر 11.4 وريف 19.7.",
-  "src": "p.100 — 1. Introduction & Definition"
+  "a": "Lifetime prevalence: urban 11.4% and rural 19.7% (Arabic version of the Diagnostic Interview Schedule).\nحضر 11.4 وريف 19.7.",
+  "src": "Memo p.79 | PDF p.80"
  },
  {
   "id": "T11-CARD-05",
   "q": "Three degrees of severity?",
-  "a": "Mild, moderate, severe. — خفيف ومتوسط وشديد.",
-  "src": "p.101 — 2. Diagnosis in Terms of Severity"
+  "a": "Mild, moderate, severe.\nخفيف ومتوسط وشديد.",
+  "src": "Memo pp.79-85 | Topic 11"
  },
  {
   "id": "T11-CARD-06",
   "q": "Mild Depression?",
-  "a": "Symptoms are less intense and have some impact on ability to function. — أعراض أقل شدة وتأثير ما.",
-  "src": "p.101 — 2. Diagnosis in Terms of Severity"
+  "a": "Symptoms are less intense and have some impact on ability to function.\nأعراض أقل شدة وتأثير ما.",
+  "src": "Memo p.80 | PDF p.81"
  },
  {
   "id": "T11-CARD-07",
   "q": "Moderate Depression?",
-  "a": "More symptoms present, with greater impact on ability to function. — أعراض أكتر وتأثير أكبر.",
-  "src": "p.101 — 2. Diagnosis in Terms of Severity"
+  "a": "More symptoms present, with greater impact on ability to function.\nأعراض أكتر وتأثير أكبر.",
+  "src": "Memo p.80 | PDF p.81"
  },
  {
   "id": "T11-CARD-08",
   "q": "Severe Depression?",
-  "a": "Persistent low mood; symptoms distressing to the point that functioning is difficult. Psychotic symptoms = always severe. — مزاج منخفض مستمر وصعوبة أداء.",
-  "src": "p.101 — 2. Diagnosis in Terms of Severity"
+  "a": "Persistent low mood; symptoms distressing to the point that functioning is difficult. Psychotic symptoms = always severe.\nمزاج منخفض مستمر وصعوبة أداء.",
+  "src": "Memo p.80 | PDF p.81"
  },
  {
   "id": "T11-CARD-09",
   "q": "Three core symptoms + duration?",
-  "a": "Low mood, loss of interest, low energy — at least two present every day for 2 weeks. — عرضين أساسيين كل يوم أسبوعين.",
-  "src": "p.101 — 2. Diagnosis (Core symptoms)"
+  "a": "Low mood, loss of interest, low energy — at least two present every day for 2 weeks.\nعرضين أساسيين كل يوم أسبوعين.",
+  "src": "Memo p.80 | PDF p.81"
  },
  {
   "id": "T11-CARD-10",
   "q": "Associated symptoms?",
-  "a": "Disturbed sleep, poor concentration, low self-confidence, poor appetite, suicidal thoughts/acts, agitation, slowing of movements, guilt. — الأعراض المصاحبة التمانية.",
-  "src": "p.101 — 2. Diagnosis (Associated symptoms)"
+  "a": "Disturbed sleep, poor concentration, low self-confidence, poor appetite, suicidal thoughts/acts, agitation, slowing of movements, guilt.\nالأعراض المصاحبة التمانية.",
+  "src": "Memo pp.79-85 | Topic 11"
  },
  {
   "id": "T11-CARD-11",
   "q": "Severity depends on…?",
-  "a": "Number of symptoms; severity of symptoms and degree of distress; impact upon social functioning. — العدد والشدة والتأثير الاجتماعي.",
-  "src": "p.102 — 3. Severity Factors"
+  "a": "Number of symptoms; severity of symptoms and degree of distress; impact upon social functioning.\nالعدد والشدة والتأثير الاجتماعي.",
+  "src": "Memo pp.79-85 | Topic 11"
  },
  {
   "id": "T11-CARD-12",
   "q": "Negative thoughts are about…?",
-  "a": "Themselves (low self-esteem), the world and others, and their future. — النفس والعالم والآخرين والمستقبل.",
-  "src": "p.102 — 3. Clinical Features"
+  "a": "Themselves (low self-esteem), the world and others, and their future.\nالنفس والعالم والآخرين والمستقبل.",
+  "src": "Memo p.81 | PDF p.82"
  },
  {
   "id": "T11-CARD-13",
   "q": "Risk factors for Depression?",
-  "a": "Family history; psychosocial (loss of employment, parental loss); lack of confiding relationship; severe physical illness; genetic predisposition. — عوامل الخطر الخمسة.",
-  "src": "p.102 — 3. Risk Factors"
+  "a": "Family history; psychosocial (loss of employment, parental loss); lack of confiding relationship; severe physical illness; genetic predisposition.\nعوامل الخطر الخمسة.",
+  "src": "Memo pp.79-85 | Topic 11"
  },
  {
   "id": "T11-CARD-14",
   "q": "Monoamine hypothesis?",
-  "a": "Depression is caused by a deficiency of monoamines, particularly noradrenaline and serotonin (NA & 5-HT). — نقص النورأدرينالين والسيروتونين.",
-  "src": "p.103 — 4. Mechanism of Depression"
+  "a": "Depression is caused by a deficiency of monoamines, particularly noradrenaline and serotonin (NA & 5-HT).\nنقص النورأدرينالين والسيروتونين.",
+  "src": "Memo p.82 | PDF p.83"
  },
  {
   "id": "T11-CARD-15",
   "q": "⚠ Note: monoamine hypothesis status?",
-  "a": "It is a hypothesis to explain Depression, not a proven single cause; genetic, biological, psychological and environmental factors may contribute. — فرضية مش سبب وحيد مثبت.",
-  "src": "p.103 — 4. Mechanism of Depression"
+  "a": "It is a hypothesis to explain Depression, not a proven single cause; genetic, biological, psychological and environmental factors may contribute.\nفرضية مش سبب وحيد مثبت.",
+  "src": "Memo pp.79-85 | Topic 11"
  },
  {
   "id": "T11-CARD-16",
   "q": "Noradrenaline roles?",
-  "a": "Vigilance, short-term memory, social behaviour. — يقظة وذاكرة قصيرة وسلوك اجتماعي.",
-  "src": "p.103 — 4. Mechanism of Depression"
+  "a": "Vigilance, short-term memory, social behaviour.\nيقظة وذاكرة قصيرة وسلوك اجتماعي.",
+  "src": "Memo p.82 | PDF p.83"
  },
  {
   "id": "T11-CARD-17",
   "q": "Dopamine roles?",
-  "a": "Reward, executive functioning, goal orientation. — مكافأة ووظائف تنفيذية وهدف.",
-  "src": "p.103 — 4. Mechanism of Depression"
+  "a": "Reward, executive functioning, goal orientation.\nمكافأة ووظائف تنفيذية وهدف.",
+  "src": "Memo p.82 | PDF p.83"
  },
  {
   "id": "T11-CARD-18",
   "q": "Serotonin roles?",
-  "a": "Aggression, depressed mood, appetite, sleep, sexual function. — عدوانية ومزاج وشهية ونوم.",
-  "src": "p.103 — 4. Mechanism of Depression"
+  "a": "Aggression, depressed mood, appetite, sleep, sexual function.\nعدوانية ومزاج وشهية ونوم.",
+  "src": "Memo p.82 | PDF p.83"
  },
  {
   "id": "T11-CARD-19",
   "q": "Where is Depression usually treated?",
-  "a": "Primary care, without referral to psychiatric services unless risk is high, severe unresponsive, recurrent, or part of bipolar presentation. — رعاية أولية عادة.",
-  "src": "p.104 — Treatment"
+  "a": "Primary care, without referral to psychiatric services unless risk is high, severe unresponsive, recurrent, or part of bipolar presentation.\nرعاية أولية عادة.",
+  "src": "Memo p.83 | PDF p.84"
  },
  {
   "id": "T11-CARD-20",
   "q": "Guideline interventions?",
-  "a": "CBT, interpersonal therapy, guided self-help, self-help groups, structured physical activity, behavioral activation, antidepressants, ECT in severe cases. — توصيات الإرشادات.",
-  "src": "p.104-105 — Treatment Guidelines"
+  "a": "CBT, interpersonal therapy, guided self-help, self-help groups, structured physical activity, behavioral activation, antidepressants, ECT in severe cases.\nتوصيات الإرشادات.",
+  "src": "Memo pp.79-85 | Topic 11"
  },
  {
   "id": "T11-CARD-21",
   "q": "Nurse psychological interventions?",
-  "a": "Cognitive restructuring, behavioral activation, problem solving, relapse prevention, psychosocial interventions, motivational interviewing, guided self-help. — تدخلات نفسية تمريضية.",
-  "src": "p.105 — Psychological Interventions"
+  "a": "Cognitive restructuring, behavioral activation, problem solving, relapse prevention, psychosocial interventions, motivational interviewing, guided self-help.\nتدخلات نفسية تمريضية.",
+  "src": "Memo pp.79-85 | Topic 11"
  },
  {
   "id": "T11-CARD-22",
   "q": "Recurrent episode means…?",
-  "a": "The individual has experienced more than one depressive episode. — أكتر من نوبة.",
-  "src": "p.101 — 2. Diagnosis in Terms of Severity"
+  "a": "The individual has experienced more than one depressive episode.\nأكتر من نوبة.",
+  "src": "Memo p.80 | PDF p.81"
  },
  {
   "id": "T11-CARD-23",
   "q": "Anhedonia means…?",
-  "a": "Inability to enjoy pleasurable activity. — عدم القدرة على الاستمتاع.",
-  "src": "p.100 — Definitions"
+  "a": "Inability to enjoy pleasurable activity.\nعدم القدرة على الاستمتاع.",
+  "src": "Memo pp.79-85 | Topic 11"
  },
  {
   "id": "T11-CARD-24",
   "q": "⚠ Trap: core vs associated symptom?",
-  "a": "Core: low mood, loss of interest, low energy. Poor appetite/sleep/concentration/guilt are associated, not core. — الأساسي تلاتة بس.",
-  "src": "p.101 — 2. Diagnosis"
+  "a": "Core: low mood, loss of interest, low energy. Poor appetite/sleep/concentration/guilt are associated, not core.\nالأساسي تلاتة بس.",
+  "src": "Memo pp.79-85 | Topic 11"
  },
  {
   "id": "T11-CARD-25",
   "q": "ECT in Depression?",
-  "a": "Recommended in severe cases. — في الحالات الشديدة.",
-  "src": "p.105 — Treatment Guidelines"
+  "a": "Recommended in severe cases.\nفي الحالات الشديدة.",
+  "src": "Memo pp.79-85 | Topic 11"
  },
  {
   "id": "T11-CARD-26",
   "q": "Depression definitions in memo?",
-  "a": "Emotional state of gloom and inadequacy leading to withdrawal; or excessive sadness with persistently low mood and loss of pleasure/interest. — تعريفا المذكرة.",
-  "src": "p.100 — Definitions"
+  "a": "Emotional state of gloom and inadequacy leading to withdrawal; or excessive sadness with persistently low mood and loss of pleasure/interest.\nتعريفا المذكرة.",
+  "src": "Memo p.79 | PDF p.80"
  },
  {
   "id": "T11-CARD-27",
   "q": "Age range for depressive disorders?",
-  "a": "Any age, from childhood through late adulthood. — أي سن.",
-  "src": "p.100 — 1. Introduction & Definition"
+  "a": "Any age, from childhood through late adulthood.\nأي سن.",
+  "src": "Memo p.79 | PDF p.80"
  },
  {
   "id": "T11-CARD-28",
   "q": "Clinical symptom range?",
-  "a": "Cognitive, behavioral and physical symptoms; negative thoughts and thoughts of death/suicide may occur. — أعراض معرفية وسلوكية وجسدية.",
-  "src": "p.102 — 3. Clinical Features"
+  "a": "Cognitive, behavioral and physical symptoms; negative thoughts and thoughts of death/suicide may occur.\nأعراض معرفية وسلوكية وجسدية.",
+  "src": "Memo p.81 | PDF p.82"
  },
  {
   "id": "T11-CARD-29",
   "q": "Single vs recurrent episode?",
-  "a": "Single = one episode; recurrent = more than one depressive episode. — واحدة مقابل أكتر من واحدة.",
-  "src": "p.101 — 2. Diagnosis in Terms of Severity"
+  "a": "Single = one episode; recurrent = more than one depressive episode.\nواحدة مقابل أكتر من واحدة.",
+  "src": "Memo p.80 | PDF p.81"
  },
  {
   "id": "T11-CARD-30",
   "q": "Summary: diagnosis rule?",
-  "a": "At least two of three core symptoms every day for 2 weeks; severity by number, distress, social impact. — قاعدة التشخيص والشدة.",
-  "src": "p.101-102 — 2. Diagnosis / 3. Severity Factors"
+  "a": "At least two of three core symptoms every day for 2 weeks; severity by number, distress, social impact.\nقاعدة التشخيص والشدة.",
+  "src": "Memo p.80 | PDF p.81"
  }
 ];
 
@@ -2132,7 +2139,7 @@ const ROUNDS_DATA = {"module":1,"groups":[]};
 const FC_SECTIONS = [
   {name:"Define / Short notes", cards: QUESTIONS.filter(q=>q.type==="written" && q.id[0]==="D").map(q=>({id:q.id, q:q.q, qHtml:esc(q.q), aHtml:'<div class="ans-box"><div class="ans-label">✅ الإجابة النموذجية</div><p style="white-space:pre-line;">'+esc(q.model)+'</p></div>', sec:"Define / Short notes", src:q.src, special:false}))},
   {name:"List / Enumerate", cards: QUESTIONS.filter(q=>q.type==="written" && q.id[0]==="L").map(q=>({id:q.id, q:q.q, qHtml:esc(q.q), aHtml:'<div class="ans-box"><div class="ans-label">✅ الإجابة النموذجية</div><p style="white-space:pre-line;">'+esc(q.model)+'</p></div>', sec:"List / Enumerate", src:q.src, special:false}))},
-  {name:"Flashcards", cards: AM_QA.map(item=>({id:item.id, q:item.q, qHtml:esc(item.q), aHtml:'<div class="ans-box"><div class="ans-label">✅ الإجابة</div><p style="white-space:pre-line;">'+esc(item.a)+'</p></div>', sec:"Flashcards", src:item.src, special:true}))},
+  {name:"Flashcards", cards: AM_QA.map(item=>({id:item.id, q:item.q, qHtml:esc(item.q), aHtml:'<div class="ans-box"><div class="ans-label">✅ الإجابة</div><p style="white-space:pre-line;">'+esc(item.a)+'</p>'+(item.badge?'<div dir=rtl style="color:#76213b;background:#faf1de;padding:8px;font-size:13px">'+esc(item.badge)+'</div>':'')+'</div>', sec:"Flashcards", src:item.src, special:true}))},
 ];;
 const allFcCards = [];
 FC_SECTIONS.forEach((sec, si) => sec.cards.forEach(c => allFcCards.push({...c, secIdx: si})));
@@ -2368,10 +2375,16 @@ function renderFcCard(){
   fcFlipped = false;
   $('flashcard').classList.remove('flipped');
   $('mark-row').classList.add('hidden');
-  $('fc-qnum').textContent = c.id.toUpperCase();
+  $('fc-qnum').textContent = 'الباب 11   •   ' + (fcIdx+1) + ' من ' + fcQueue.length;
   $('fc-qtitle').innerHTML = c.qHtml;
   $('fc-src').innerHTML = srcTag(c.src, c.special);
   $('fc-answer').innerHTML = c.aHtml;
+ const studyAnswer = $('fc-answer').querySelector('p');
+ if(c.special && studyAnswer && studyAnswer.textContent.includes('\n')){
+ const [english,...rest] = studyAnswer.textContent.split('\n');
+ studyAnswer.textContent=english;studyAnswer.dir='ltr';
+ const extra=document.createElement('p');extra.dir='rtl';extra.textContent=rest.join(' ');studyAnswer.after(extra);
+ }
   $('card-sec').textContent = c.sec;
   $('card-ext').classList.add('hidden');
   $('card-review').classList.toggle('hidden', !reviewIds.has(c.id));
